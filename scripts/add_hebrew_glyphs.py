@@ -128,8 +128,8 @@ idol.save()
 print('idol: russian play art replaced with english')
 
 # original restyle: new runner outfit + golden temple stone
-from restyle import restyle_runner, restyle_stone
-for pid, fn in ((67, restyle_runner), (61, restyle_stone)):
+from restyle import restyle_runner, restyle_stone, restyle_scarlett, restyle_barry
+for pid, fn in ((67, restyle_runner), (61, restyle_stone), (58, restyle_scarlett), (75, restyle_barry)):
     t = objs[pid].read()
     fmt = t.m_TextureFormat
     t.set_image(fn(t.image), target_format=fmt)

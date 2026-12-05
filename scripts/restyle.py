@@ -68,6 +68,33 @@ def restyle_stone(img):
     return _back(out, alpha)
 
 
+def _recolor(hsv, mask, hue, sat_mul=1.0, sat_add=0.0, val_mul=1.0, max_sat=0.85):
+    m = _smooth(mask.astype(np.float32))
+    Sa, V = hsv[..., 1], hsv[..., 2]
+    hsv[..., 0] = hsv[..., 0] * (1 - m) + (hue / 360) * m
+    hsv[..., 1] = hsv[..., 1] * (1 - m) + np.clip(Sa * sat_mul + sat_add, 0, max_sat) * m
+    hsv[..., 2] = hsv[..., 2] * (1 - m) + np.clip(V * val_mul, 0, 1) * m
+
+
+def restyle_scarlett(img):
+    """Olive trousers -> wine red; black leather jacket -> deep teal."""
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    _recolor(hsv, (H > 50) & (H < 110) & (Sa > 0.2) & (V > 0.15), 345, 1.1, 0.15, 0.85)
+    _recolor(hsv, (V < 0.28) & (Sa < 0.5), 185, 0.0, 0.45, 1.35, 0.6)
+    return _back(hsv, alpha)
+
+
+def restyle_barry(img):
+    """Blue jeans -> sand khaki; grey vest -> olive."""
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    _recolor(hsv, (H > 185) & (H < 250) & (Sa > 0.25), 38, 0.75, 0.05, 1.15, 0.55)
+    vest = ((Sa < 0.35) | ((H > 170) & (H < 270))) & (V > 0.15) & (V < 0.85) & ~((H > 10) & (H < 50) & (Sa > 0.3))
+    _recolor(hsv, vest, 78, 0.0, 0.28, 0.95, 0.4)
+    return _back(hsv, alpha)
+
+
 if __name__ == '__main__':
     import sys
     d = sys.argv[1]

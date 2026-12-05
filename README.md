@@ -16,7 +16,7 @@ You supply the game file yourself (`.apkm`). The script patches it on your machi
 | Text | All ~1,000 UI strings translated into Hebrew, right-to-left, with lines broken by the patcher |
 | Fonts | 27 Hebrew letters added to the game's four localized bitmap fonts (rendered from Windows fonts: Aharoni, Frank Ruehl, David) |
 | Main menu | The "Take the Idol / PLAY!" art uses the English artwork |
-| Look | Main runner gets a new outfit (light blue shirt, navy trousers, brown hair); temple stone shifts from mossy green to golden "Jerusalem stone" |
+| Look | New outfits: Guy (light blue shirt, navy trousers, brown hair), Scarlett (wine trousers, teal jacket), Barry (olive uniform). Temple stone shifts from mossy green to golden "Jerusalem stone" |
 
 ## How it works
 
