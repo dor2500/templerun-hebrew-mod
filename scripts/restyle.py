@@ -1,0 +1,80 @@
+"""Original visual restyle for the Hebrew mod.
+
+- Runner (Guy, playerTexture): khaki shirt -> light blue/white, green trousers -> navy,
+  red hair -> dark brown.
+- Temple stone (wallTexture, terrainTexture): mossy green -> warm golden "Jerusalem stone".
+"""
+import numpy as np
+from PIL import Image
+
+
+def _hsv(img):
+    a = np.asarray(img.convert('RGBA')).astype(np.float32) / 255.0
+    rgb, alpha = a[..., :3], a[..., 3:]
+    hsv = np.asarray(Image.fromarray((rgb * 255).astype(np.uint8)).convert('HSV')).astype(np.float32) / 255.0
+    return hsv, alpha
+
+
+def _back(hsv, alpha):
+    rgb = np.asarray(Image.fromarray((np.clip(hsv, 0, 1) * 255).astype(np.uint8), 'HSV').convert('RGB')).astype(np.float32) / 255.0
+    return Image.fromarray((np.concatenate([rgb, alpha], -1) * 255).astype(np.uint8), 'RGBA')
+
+
+def _smooth(mask, r=1):
+    m = Image.fromarray((mask * 255).astype(np.uint8)).filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(r))
+    return np.asarray(m).astype(np.float32) / 255.0
+
+
+def restyle_runner(img):
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    h, w = H.shape
+    yy, xx = np.mgrid[0:h, 0:w] / np.array([h, w]).reshape(2, 1, 1)
+    out = hsv.copy()
+
+    # hair: saturated orange in the head region (top-right)
+    hair = ((H > 5) & (H < 40) & (Sa > 0.5) & (xx > 0.62) & (yy < 0.42)).astype(np.float32)
+    hair = _smooth(hair)
+    out[..., 0] = out[..., 0] * (1 - hair) + (25 / 360) * hair
+    out[..., 1] = out[..., 1] * (1 - hair) + 0.55 * hair
+    out[..., 2] = out[..., 2] * (1 - hair) + (V * 0.45) * hair
+
+    # trousers: dark green -> navy
+    pants = ((H > 55) & (H < 170) & (V < 0.6) & (Sa > 0.15)).astype(np.float32)
+    pants = _smooth(pants)
+    out[..., 0] = out[..., 0] * (1 - pants) + (222 / 360) * pants
+    out[..., 1] = out[..., 1] * (1 - pants) + np.clip(Sa * 1.3 + 0.25, 0, 0.8) * pants
+    out[..., 2] = out[..., 2] * (1 - pants) + (V * 0.8) * pants
+
+    # shirt: pale khaki/green -> light sky blue
+    shirt = ((H > 50) & (H < 135) & (Sa < 0.65) & (V >= 0.45)).astype(np.float32)
+    shirt = _smooth(shirt) * (1 - hair)
+    out[..., 0] = out[..., 0] * (1 - shirt) + (205 / 360) * shirt
+    out[..., 1] = out[..., 1] * (1 - shirt) + np.clip(Sa * 0.6 + 0.18, 0, 0.45) * shirt
+    out[..., 2] = out[..., 2] * (1 - shirt) + np.clip(V * 1.08, 0, 1) * shirt
+    return _back(out, alpha)
+
+
+def restyle_stone(img):
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    out = hsv.copy()
+    moss = np.clip((1 - np.abs(H - 95) / 60), 0, 1) * np.clip(Sa * 2, 0, 1)
+    # every pixel drifts toward warm sandstone; mossy pixels move fully
+    k = 0.55 + 0.45 * moss
+    out[..., 0] = H / 360 * (1 - k) + (38 / 360) * k
+    out[..., 1] = Sa * (1 - k) + np.clip(Sa * 0.7 + 0.12, 0, 0.5) * k
+    out[..., 2] = np.clip(V * (1.0 + 0.15 * k), 0, 1)
+    return _back(out, alpha)
+
+
+if __name__ == '__main__':
+    import sys
+    d = sys.argv[1]
+    restyle_runner(Image.open(d + '/tex_playerTexture.png')).save(d + '/new_playerTexture.png')
+    for n in ('wallTexture', 'terrainTexture'):
+        restyle_stone(Image.open(d + f'/tex_{n}.png')).save(d + f'/new_{n}.png')
+    a = Image.open(d + '/tex_playerTexture.png').convert('RGBA'); b = Image.open(d + '/new_playerTexture.png')
+    c = Image.new('RGBA', (512, 256)); c.paste(a, (0, 0)); c.paste(b, (256, 0)); c.resize((768, 384)).save(d + '/cmp_player.png')
+    a = Image.open(d + '/tex_wallTexture.png').convert('RGBA').resize((384, 384)); b = Image.open(d + '/new_wallTexture.png').resize((384, 384))
+    c = Image.new('RGBA', (768, 384)); c.paste(a, (0, 0)); c.paste(b, (384, 0)); c.save(d + '/cmp_wall.png')
