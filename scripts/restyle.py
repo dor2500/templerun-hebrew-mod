@@ -95,6 +95,77 @@ def restyle_barry(img):
     return _back(hsv, alpha)
 
 
+def restyle_zack(img):
+    """Blue football kit -> crimson."""
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    _recolor(hsv, (H > 165) & (H < 260) & (Sa > 0.12), 352, 1.0, 0.0, 0.85, 0.9)
+    return _back(hsv, alpha)
+
+
+def restyle_karma(img):
+    """Red dress -> emerald green; pink blossoms -> sky blue."""
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    h, w = H.shape
+    yy, xx = np.mgrid[0:h, 0:w] / np.array([h, w]).reshape(2, 1, 1)
+    head = ((xx > 0.55) & (yy < 0.4)) | ((xx > 0.55) & (xx < 0.8) & (yy > 0.38) & (yy < 0.6))
+    _recolor(hsv, ((H < 22) | (H > 338)) & (Sa > 0.62) & (V > 0.2) & ~head, 152, 0.9, 0.0, 0.8, 0.85)
+    _recolor(hsv, (H > 300) & (H <= 340) & (Sa > 0.15), 205, 1.0, 0.1, 1.0, 0.7)
+    return _back(hsv, alpha)
+
+
+def restyle_francisco(img):
+    """Green-grey armour -> blued steel."""
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    _recolor(hsv, (H > 60) & (H < 170) & (Sa > 0.08), 212, 1.2, 0.12, 1.05, 0.55)
+    return _back(hsv, alpha)
+
+
+def make_ariel(img):
+    """Ariel, an original Israeli explorer painted over the explorer texture:
+    white/sky-blue shirt, olive trousers, sand-coloured hat, black hair."""
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    h, w = H.shape
+    yy, xx = np.mgrid[0:h, 0:w] / np.array([h, w]).reshape(2, 1, 1)
+    hair = (H > 5) & (H < 40) & (Sa > 0.68) & (V > 0.3) & (xx > 0.72) & (yy < 0.33)
+    _recolor(hsv, hair, 30, 0.3, 0.0, 0.22, 0.4)
+    lower_left = (xx < 0.4) & (yy > 0.44)
+    skin = ((xx > 0.8) & (yy > 0.6)) | ((xx > 0.7) & (yy < 0.35))
+    shirt = (H > 25) & (H < 120) & (Sa < 0.5) & (V > 0.4) & ~lower_left & ~hair & ~skin
+    _recolor(hsv, shirt, 208, 0.5, 0.08, 1.12, 0.32)
+    pants = lower_left & ~((H > 5) & (H < 30) & (Sa > 0.55))
+    _recolor(hsv, pants, 75, 0.9, 0.18, 0.95, 0.5)
+    leather = (H > 8) & (H < 35) & (Sa > 0.55) & (V < 0.6) & ~hair
+    _recolor(hsv, leather, 36, 0.55, 0.05, 1.45, 0.5)
+    return _back(hsv, alpha)
+
+
+def restyle_trees(img):
+    """Jungle green -> autumn amber; bark and rock stay."""
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    k = np.clip(1 - np.abs(H - 95) / 45, 0, 1) * np.clip(Sa * 3, 0, 1)
+    hsv[..., 0] = H / 360 * (1 - k) + (24 / 360) * k
+    hsv[..., 1] = Sa * (1 - k) + np.clip(Sa * 1.1 + 0.1, 0, 0.85) * k
+    hsv[..., 2] = np.clip(V * (1 + 0.15 * k), 0, 1)
+    return _back(hsv, alpha)
+
+
+def restyle_effects(img):
+    """Orange fire/wing effects -> violet; power-up icons (left column) untouched."""
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    h, w = H.shape
+    xx = np.mgrid[0:h, 0:w][1] / w
+    yy = np.mgrid[0:h, 0:w][0] / h
+    icons = (xx < 0.3) & (yy < 0.28)
+    _recolor(hsv, (H > 8) & (H < 66) & (Sa > 0.4) & ~icons, 280, 0.95, 0.0, 1.0, 0.9)
+    return _back(hsv, alpha)
+
+
 if __name__ == '__main__':
     import sys
     d = sys.argv[1]

@@ -115,35 +115,33 @@ for tex_pid, (font_pids, fontfile) in GROUPS.items():
     tex.set_image(img, target_format=TextureFormat.ETC2_RGBA8)
     tex.save()
 
-# Idol_Localized: show the English "Take the Idol / PLAY!" art in the Russian slot
+# Idol_Localized: Hebrew "take the idol if you dare / play!" art in the Russian cell
+import hebrew_idol
 idol = objs[51].read()
-im = idol.image.convert('RGBA')
-Y0, Y1 = 1226, 1499
-ru = (253, 510)
-en = im.crop((511, Y0, 751, Y1))
-im.paste(Image.new('RGBA', (ru[1] - ru[0], Y1 - Y0), (0, 0, 0, 0)), (ru[0], Y0))
-im.alpha_composite(en, (ru[0] + ((ru[1] - ru[0]) - en.width) // 2, Y0))
-idol.set_image(im, target_format=TextureFormat.ETC2_RGBA8)
+idol.set_image(hebrew_idol.make(idol.image), target_format=TextureFormat.ETC2_RGBA8)
 idol.save()
-print('idol: russian play art replaced with english')
+print('idol: hebrew title art drawn')
 
-# original restyle: new runner outfit + golden temple stone
-from restyle import restyle_runner, restyle_stone, restyle_scarlett, restyle_barry
-for pid, fn in ((67, restyle_runner), (61, restyle_stone), (58, restyle_scarlett), (75, restyle_barry)):
+# original restyle: new outfits, Ariel, golden temple stone, autumn trees, violet effects
+from restyle import (restyle_runner, restyle_stone, restyle_scarlett, restyle_barry, restyle_zack,
+                     restyle_karma, restyle_francisco, make_ariel, restyle_effects, restyle_trees)
+for pid, fn in ((67, restyle_runner), (61, restyle_stone), (58, restyle_scarlett), (75, restyle_barry),
+                (66, restyle_zack), (71, restyle_karma), (73, restyle_francisco), (86, make_ariel),
+                (87, restyle_effects)):
     t = objs[pid].read()
-    fmt = t.m_TextureFormat
-    t.set_image(fn(t.image), target_format=fmt)
+    t.set_image(fn(t.image), target_format=t.m_TextureFormat)
     t.save()
     print('restyled', t.m_Name)
+EXTERNAL = {'wallTexture': restyle_stone, 'treeTexture': restyle_trees}
 for o in env.objects:
-    if o.type.name == 'Texture2D' and o.assets_file.name == 'eede854e277af4a698e13608c3a7a2fc':
+    if o.type.name == 'Texture2D' and o.assets_file.name != 'sharedassets0.assets':
         t = o.read()
-        if t.m_Name == 'wallTexture':
-            t.set_image(restyle_stone(t.image), target_format=t.m_TextureFormat)
+        if t.m_Name in EXTERNAL and len(o.assets_file.name) == 32:
+            t.set_image(EXTERNAL[t.m_Name](t.image), target_format=t.m_TextureFormat)
             t.save()
             os.makedirs(OUT, exist_ok=True)
-            open(OUT + '/eede854e277af4a698e13608c3a7a2fc', 'wb').write(o.assets_file.save())
-            print('restyled wallTexture')
+            open(OUT + '/' + o.assets_file.name, 'wb').write(o.assets_file.save())
+            print('restyled', t.m_Name, 'in', o.assets_file.name)
 
 # write sharedassets0.assets back as splits
 sf = objs[2337].assets_file

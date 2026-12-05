@@ -15,8 +15,10 @@ You supply the game file yourself (`.apkm`). The script patches it on your machi
 |---|---|
 | Text | All ~1,000 UI strings translated into Hebrew, right-to-left, with lines broken by the patcher |
 | Fonts | 27 Hebrew letters added to the game's four localized bitmap fonts (rendered from Windows fonts: Aharoni, Frank Ruehl, David) |
-| Main menu | The "Take the Idol / PLAY!" art uses the English artwork |
-| Look | New outfits: Guy (light blue shirt, navy trousers, brown hair), Scarlett (wine trousers, teal jacket), Barry (olive uniform). Temple stone shifts from mossy green to golden "Jerusalem stone" |
+| Main menu | New Hebrew title art: "קח את הפסל אם אתה מעז! / שחק!" (drawn by the patcher with the Aharoni font) |
+| Look | New outfits: Guy (light blue shirt, navy trousers, brown hair), Scarlett (wine trousers, teal jacket), Barry (olive uniform), Zack (crimson kit), Karma (emerald dress, sky-blue blossoms), Francisco (blued-steel armour) |
+| World | Temple stone shifts from mossy green to golden "Jerusalem stone"; jungle moss and leaves turn autumn amber; wing and fire power-up effects turn violet |
+| New character | **Ariel (אריאל)**, an Israeli desert explorer, in Montana Smith's slot: white/sky-blue shirt, olive trousers, sand hat, black hair, plus a Hebrew name and bio. She is a new paint job on the existing explorer model, so the body shape is the original one |
 
 ## How it works
 
