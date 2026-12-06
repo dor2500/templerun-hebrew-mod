@@ -9,16 +9,32 @@ A patcher that turns **your own copy** of Temple Run (Android, v1.44.0) into a H
 
 You supply the game file yourself (`.apkm`). The script patches it on your machine.
 
+<p align="center">
+  <img src="docs/images/main-menu.jpg" width="200" alt="Main menu with the Hebrew logo">
+  <img src="docs/images/run-temple.jpg" width="200" alt="Running through the golden temple">
+  <img src="docs/images/run-guy.jpg" width="200" alt="Guy in his new outfit">
+  <img src="docs/images/characters-ariel.jpg" width="200" alt="Character list with Ariel">
+</p>
+
+New art drawn by the patcher (all original):
+
+<p align="center">
+  <img src="docs/images/logo.png" width="300" alt="טמבל רץ logo">
+  <img src="docs/images/idol-title.png" width="160" alt="Hebrew idol title">
+  <img src="docs/images/ariel-portrait.png" width="120" alt="Ariel portrait">
+</p>
+
 ## What the mod changes
 
 | Area | Change |
 |---|---|
 | Text | All ~1,000 UI strings translated into Hebrew, right-to-left, with lines broken by the patcher |
 | Fonts | 27 Hebrew letters added to the game's four localized bitmap fonts (rendered from Windows fonts: Aharoni, Frank Ruehl, David) |
+| Name and logo | The game is called **טמבל רץ** in the Hebrew text, and the main-menu logo is a new drawn "טמבל רץ" logo |
 | Main menu | New Hebrew title art: "קח את הפסל אם אתה מעז! / שחק!" (drawn by the patcher with the Aharoni font) |
 | Look | New outfits: Guy (light blue shirt, navy trousers, brown hair), Scarlett (wine trousers, teal jacket), Barry (olive uniform), Zack (crimson kit), Karma (emerald dress, sky-blue blossoms), Francisco (blued-steel armour) |
 | World | Temple stone shifts from mossy green to golden "Jerusalem stone"; jungle moss and leaves turn autumn amber; wing and fire power-up effects turn violet |
-| New character | **Ariel (אריאל)**, an Israeli desert explorer, in Montana Smith's slot: white/sky-blue shirt, olive trousers, sand hat, black hair, plus a Hebrew name and bio. She is a new paint job on the existing explorer model, so the body shape is the original one |
+| New character | **Ariel (אריאל)**, an Israeli desert explorer, in Montana Smith's slot: white/sky-blue shirt, olive trousers, sand hat, black hair, a newly drawn portrait, and a Hebrew name and bio. In the game he is a new paint job on the existing explorer model, so the body shape is the original one |
 
 ## How it works
 
@@ -28,6 +44,15 @@ You supply the game file yourself (`.apkm`). The script patches it on your machi
 3. The game draws text left-to-right. Each Hebrew line is converted to visual order (`python-bidi`) and pre-wrapped, so lines never come out bottom-up.
 4. Hebrew glyphs are drawn into free space in each NGUI font atlas, which is extended if it is full. `BMGlyph` entries are added to every `UIFont` that uses that atlas.
 5. The APKs are re-signed with a local key. This means the Play Store version must be uninstalled first.
+
+## Easy way: the mod window
+
+Double-click **`TempleRunHebrew.cmd`**. It opens a small Hebrew window with two buttons:
+
+- **בדוק עדכונים** (check for updates): compares `VERSION` with the latest [GitHub release](https://github.com/dor2500/templerun-hebrew-mod/releases). If there is a newer one, it downloads it and replaces the patcher files (your `work\` folder is kept).
+- **בנה והתקן בטלפון** (build and install): pick your `.apkm` once. It then runs the build and installs on the phone connected by USB.
+
+You still need the requirements below.
 
 ## Build
 
@@ -61,9 +86,10 @@ Then, in the game: Settings → Language → **Русский**.
 
 ## Not included, on purpose
 
-- No game files, APKs or screenshots of the game.
+- No game files or APKs, here or in Releases. Releases hold only the patcher. Screenshots in `docs/images` show the mod's changes.
 - No characters from other games.
-- Ads are not removed. The game has an in-app "No Ads" purchase for that.
+- No ad removal, unlimited coins or other ways around the game's purchases.
+- No new gameplay or upgrades. Those would need changes to the game's compiled code, and this mod only changes art and text.
 
 ## License
 

@@ -122,6 +122,21 @@ idol.set_image(hebrew_idol.make(idol.image), target_format=TextureFormat.ETC2_RG
 idol.save()
 print('idol: hebrew title art drawn')
 
+# Hebrew main-menu logo "טמבל רץ" in the mainMenuLogo@2x sprite
+import hebrew_logo
+t = objs[69].read()
+t.set_image(hebrew_logo.apply(t.image), target_format=t.m_TextureFormat)
+t.save()
+print('logo: hebrew main-menu logo drawn')
+
+# Ariel: original portrait in both character-portrait atlases
+import ariel_portrait
+for pid in (49, 55):
+    t = objs[pid].read()
+    t.set_image(ariel_portrait.apply(t.image), target_format=t.m_TextureFormat)
+    t.save()
+    print('portrait: ariel drawn into', t.m_Name)
+
 # original restyle: new outfits, Ariel, golden temple stone, autumn trees, violet effects
 from restyle import (restyle_runner, restyle_stone, restyle_scarlett, restyle_barry, restyle_zack,
                      restyle_karma, restyle_francisco, make_ariel, restyle_effects, restyle_trees)
