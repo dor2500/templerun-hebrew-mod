@@ -143,6 +143,37 @@ def make_ariel(img):
     return _back(hsv, alpha)
 
 
+def make_falafel(img):
+    """Falafel-Man, an original character painted over the conquistador texture:
+    the armour becomes a crispy, speckled falafel crust, the plume becomes parsley,
+    the gold trim becomes tahini and the striped breeches become pita."""
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    h, w = H.shape
+    yy, xx = np.mgrid[0:h, 0:w] / np.array([h, w]).reshape(2, 1, 1)
+    metal = (H > 60) & (H < 175) & (Sa > 0.05)
+    plume = metal & (xx > 0.74) & (yy < 0.14)
+    gold = (H > 32) & (H < 62) & (Sa > 0.45) & (V > 0.45)
+    trim = gold & (yy > 0.45)
+    armour = ((xx > 0.33) & (yy > 0.4)) | ((xx < 0.45) & (yy > 0.32) & (yy < 0.5))
+    red = ((H < 20) | (H > 330)) & (Sa > 0.35)
+    crust = (metal | (armour & (Sa < 0.25))) & ~plume & ~trim & ~red
+    pita = gold & (yy < 0.33) & (xx < 0.6)
+    _recolor(hsv, crust, 27, 0.0, 0.78, 0.95, 0.85)
+    _recolor(hsv, plume, 105, 0.0, 0.55, 0.8, 0.6)
+    _recolor(hsv, trim, 42, 0.0, 0.18, 1.15, 0.2)
+    _recolor(hsv, pita, 36, 0.0, 0.42, 1.05, 0.45)
+    # crispy crust: dark fried speckles and light crumbs
+    rng = np.random.default_rng(31)
+    n = rng.random((h // 2 + 1, w // 2 + 1))
+    n = np.asarray(Image.fromarray((n * 255).astype(np.uint8)).resize((w, h), Image.BILINEAR), np.float32) / 255
+    m = _smooth(crust.astype(np.float32))
+    V = hsv[..., 2]
+    V = V * (1 - m * 0.45 * (n < 0.12)) * (1 + m * 0.2 * (n > 0.9))
+    hsv[..., 2] = np.clip(V, 0, 1)
+    return _back(hsv, alpha)
+
+
 def restyle_trees(img):
     """Jungle green -> autumn amber; bark and rock stay."""
     hsv, alpha = _hsv(img)

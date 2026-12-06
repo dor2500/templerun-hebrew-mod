@@ -22,6 +22,15 @@ You supply the game file yourself (`.apkm`). The script patches it on your machi
 
 A 36-second trailer ([docs/trailer.mp4](docs/trailer.mp4)) cut from emulator recordings of the modded game: the Hebrew title, the road, the ice, lava and neon worlds, and the Hawaiian shirt. The music is original, synthesized from scratch by [tools/trailer_music.py](tools/trailer_music.py); [tools/make_trailer.py](tools/make_trailer.py) makes the title cards and captions and cuts the video. Unofficial fan mod: not made by or connected to Imangi Studios.
 
+## Falafel-Man
+
+<p align="center">
+  <img src="docs/images/falafel-man-list.jpg" width="420" alt="Falafel-Man in the character list">
+</p>
+<p align="center">
+  <img src="docs/images/falafel-man.png" width="620" alt="Texture before and after, and the new portrait">
+</p>
+
 ## Worlds
 
 Pick a world when you build: in the window (the **עולם** list) or with `--theme`.
@@ -91,6 +100,7 @@ New art drawn by the patcher (all original):
 | Hawaiian shirt | Guy runs in a flowered Hawaiian shirt |
 | Game-over pictures | Every death picture gets a comic speech bubble ("אופס!", "איפה ההגה?!", "הרכבת איחרה..." and more) |
 | New character | **Ariel (אריאל)**, an Israeli desert explorer, in Montana Smith's slot: white/sky-blue shirt, olive trousers, sand hat, black hair, a newly drawn portrait, and a Hebrew name and bio. In the game he is a new paint job on the existing explorer model, so the body shape is the original one |
+| New character | **Falafel-Man (פלאפל-מן)**, a crispy falafel-ball hero, in Francisco Montoya's slot: the armour becomes a speckled falafel crust, the plume becomes parsley, the gold trim tahini and the breeches pita, plus a newly drawn portrait (a falafel ball in a pita) and a Hebrew name and bio. Like Ariel, it is a new paint job on the existing model |
 
 ## How it works
 

@@ -138,22 +138,22 @@ t.save()
 print('messages: hebrew end-of-run messages drawn')
 
 # Ariel: original portrait in both character-portrait atlases
-import ariel_portrait, subway_characters
+import ariel_portrait, subway_characters, falafel_portrait
 for pid in (49, 55):
     t = objs[pid].read()
-    t.set_image(subway_characters.apply(ariel_portrait.apply(t.image)), target_format=t.m_TextureFormat)
+    t.set_image(falafel_portrait.apply(subway_characters.apply(ariel_portrait.apply(t.image))), target_format=t.m_TextureFormat)
     t.save()
-    print('portrait: ariel + subway surfers drawn into', t.m_Name)
+    print('portrait: ariel + falafel-man + subway surfers drawn into', t.m_Name)
 
 # original restyle: new outfits, Ariel, golden temple stone, autumn trees, violet effects
 from restyle import (restyle_runner, restyle_stone, restyle_scarlett, restyle_barry, restyle_zack,
-                     restyle_karma, restyle_francisco, make_ariel, restyle_effects, restyle_trees,
+                     restyle_karma, make_falafel, make_ariel, restyle_effects, restyle_trees,
                      restyle_monkeys, hawaii_runner)
 import themes
 stone_fn, trees_fn, monkeys_fn = themes.get(THEME)
 print('theme:', THEME)
 for pid, fn in ((67, hawaii_runner), (61, stone_fn), (58, restyle_scarlett), (75, restyle_barry),
-                (66, restyle_zack), (71, restyle_karma), (73, restyle_francisco), (86, make_ariel),
+                (66, restyle_zack), (71, restyle_karma), (73, make_falafel), (86, make_ariel),
                 (87, restyle_effects), (56, monkeys_fn)):
     t = objs[pid].read()
     t.set_image(fn(t.image), target_format=t.m_TextureFormat)
