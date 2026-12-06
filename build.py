@@ -94,6 +94,8 @@ def main():
                     help='patch RecordManager.GetCoinCount to return 99,999,999')
     ap.add_argument('--no-ads', action='store_true',
                     help='patch RecordManager.GetNoAds to return true')
+    ap.add_argument('--superpowers', action='store_true',
+                    help='x100 score multiplier, no-fall cliffs/narrows, no-stumble')
     a = ap.parse_args()
     work = os.path.abspath(a.work)
     if os.path.exists(os.path.join(work, 'trx')):
@@ -124,6 +126,10 @@ def main():
         sys.path.insert(0, SCRIPTS)
         from no_ads import patch_so as patch_no_ads
         so_patchers.append(patch_no_ads)
+    if a.superpowers:
+        sys.path.insert(0, SCRIPTS)
+        from superpowers import patch_so as patch_superpowers
+        so_patchers.append(patch_superpowers)
     for split in sorted(glob.glob(os.path.join(work, 'tr', 'split_config.*.apk'))):
         stripped = os.path.join(work, os.path.basename(split).replace('.apk', '_unsigned.apk'))
         zi, zo = zipfile.ZipFile(split), zipfile.ZipFile(stripped, 'w')
