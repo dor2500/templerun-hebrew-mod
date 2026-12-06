@@ -16,6 +16,12 @@ You supply the game file yourself (`.apkm`). The script patches it on your machi
   <img src="docs/images/characters-ariel.jpg" width="200" alt="Character list with Ariel">
 </p>
 
+## Trailer
+
+[![Trailer: טמבל רץ](docs/images/trailer-poster.jpg)](docs/trailer.mp4)
+
+A 36-second trailer ([docs/trailer.mp4](docs/trailer.mp4)) cut from emulator recordings of the modded game: the Hebrew title, the road, the ice, lava and neon worlds, and the Hawaiian shirt. The music is original, synthesized from scratch by [tools/trailer_music.py](tools/trailer_music.py); [tools/make_trailer.py](tools/make_trailer.py) makes the title cards and captions and cuts the video. Unofficial fan mod: not made by or connected to Imangi Studios.
+
 ## Worlds
 
 Pick a world when you build: in the window (the **עולם** list) or with `--theme`.
