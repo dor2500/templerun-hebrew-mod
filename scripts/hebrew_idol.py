@@ -7,12 +7,13 @@ from bidi.algorithm import get_display
 FONT = 'C:/Windows/Fonts/ahronbd.ttf'
 RU = (253, 1226, 511, 1500)          # Russian cell in the atlas (x0, y0, x1, y1)
 EN_IDOL = (566, 1300, 686, 1416)     # idol picture inside the English cell
+EN_PLAY = (520, 1420, 750, 1499)     # English "PLAY!" lettering: source of the letter texture
 
 TOP = ['קח את הפסל', 'אם אתה מעז!']
 BOTTOM = 'שחק!'
 
 
-def _text_layer(text, size, stroke):
+def _text_layer(text, size, stroke, fill_tex=None):
     f = ImageFont.truetype(FONT, size)
     vis = get_display(text)
     l, t, r, b = f.getbbox(vis, stroke_width=stroke)
@@ -31,6 +32,8 @@ def _text_layer(text, size, stroke):
     noise = np.array(Image.fromarray((rng.random((h // 3 + 1, w // 3 + 1)) * 255).astype(np.uint8))
                      .resize((w, h), Image.BILINEAR), np.float32) / 255
     rgb *= (0.82 + 0.25 * noise)[..., None]
+    if fill_tex is not None:          # the game's own lettering texture, sampled at build time
+        rgb = np.asarray(fill_tex.convert('RGB').resize((w, h)), np.float32)
     fm = np.array(fill_mask, np.float32)[..., None] / 255
     dark = np.array([45, 12, 5], np.float32)
     rgb = rgb * fm + dark * (1 - fm)
@@ -63,11 +66,13 @@ def make(atlas):
     x0, y0, x1, y1 = RU
     cw, ch = x1 - x0, y1 - y0
     idol = im.crop(EN_IDOL)
+    import artfill
+    tex = artfill.texture_from(im.crop(EN_PLAY), (240, 80), min_s=0.5, min_v=0.35)
     cell = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
 
-    l1 = _fit(_arch(_text_layer(TOP[0], 40, 4), 14), cw - 6)
-    l2 = _fit(_arch(_text_layer(TOP[1], 34, 4), 10), cw - 40)
-    play = _fit(_text_layer(BOTTOM, 78, 5), cw - 30)
+    l1 = _fit(_arch(_text_layer(TOP[0], 40, 4, tex), 14), cw - 6)
+    l2 = _fit(_arch(_text_layer(TOP[1], 34, 4, tex), 10), cw - 40)
+    play = _fit(_text_layer(BOTTOM, 78, 5, tex), cw - 30)
     play = play.rotate(4, resample=Image.BICUBIC, expand=True)
 
     cell.alpha_composite(l1, ((cw - l1.width) // 2, 2))

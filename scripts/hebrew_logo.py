@@ -41,11 +41,14 @@ def _mask(w, h, rng):
         wd = int(rng.integers(6, 14))
         d.rounded_rectangle([x - wd // 2, y0 - 6, x + wd // 2, min(h - 8, y0 + ln)], radius=wd // 2, fill=255)
     # rough edges
-    mask = mask.filter(ImageFilter.GaussianBlur(1.6)).point(lambda v: 255 if v > 120 else 0)
+    blur = np.array(mask.filter(ImageFilter.GaussianBlur(2.2)), np.float32)
+    noise = rng.random((h // 3 + 1, w // 3 + 1)) - 0.5
+    noise = np.array(Image.fromarray(((noise + 0.5) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC), np.float32) - 127
+    mask = Image.fromarray(((blur + noise * 0.4) > 128).astype(np.uint8) * 255)
     return mask
 
 
-def draw(w=RECT[2], h=RECT[3], seed=11):
+def draw(w=RECT[2], h=RECT[3], seed=11, fill_tex=None):
     rng = np.random.default_rng(seed)
     mask = _mask(w, h, rng)
     m = np.array(mask, np.float32) / 255
@@ -60,6 +63,8 @@ def draw(w=RECT[2], h=RECT[3], seed=11):
     grain = np.array(Image.fromarray((grain * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC), np.float32) / 255
     rgb *= (0.78 + 0.3 * grain)[..., None]
     fill = Image.fromarray(rgb.clip(0, 255).astype(np.uint8))
+    if fill_tex is not None:          # the game's own letter texture, sampled at build time
+        fill = fill_tex.convert('RGB').resize((w, h))
 
     # cracks inside the lower half of the letters
     cracks = Image.new('L', (w, h), 0)
@@ -101,16 +106,22 @@ def draw(w=RECT[2], h=RECT[3], seed=11):
 def apply(atlas):
     im = atlas.convert('RGBA')
     x, y, w, h = RECT
+    import artfill
+    tex = artfill.texture_from(im.crop((x, y, x + w, y + h)), (w, h), min_s=0.45, min_v=0.45)
     arr = np.array(im)
     arr[y:y + h, x:x + w] = 0
     im = Image.fromarray(arr, 'RGBA')
-    im.alpha_composite(draw(w, h), (x, y))
+    im.alpha_composite(draw(w, h, fill_tex=tex), (x, y))
     return im
 
 
 if __name__ == '__main__':
     import sys
-    logo = draw()
+    if len(sys.argv) > 2:             # preview with the real texture: <out.png> <atlas.png>
+        x, y, w, h = RECT
+        logo = apply(Image.open(sys.argv[2])).crop((x, y, x + w, y + h))
+    else:
+        logo = draw()
     bg = Image.new('RGBA', logo.size, (95, 80, 55, 255))
     bg.alpha_composite(logo)
     bg.save(sys.argv[1])

@@ -26,6 +26,10 @@ New art drawn by the patcher (all original):
 </p>
 
 <p align="center">
+  <img src="docs/images/logo-in-game.jpg" width="420" alt="The טמבל רץ logo in the game">
+</p>
+
+<p align="center">
   <img src="docs/images/launcher.png" width="120" alt="App name on the home screen">
   <img src="docs/images/monkeys-before-after.png" width="300" alt="Monkey fur before and after">
 </p>
@@ -37,6 +41,7 @@ New art drawn by the patcher (all original):
 | Text | All ~1,000 UI strings translated into Hebrew, right-to-left, with lines broken by the patcher |
 | Fonts | 27 Hebrew letters added to the game's four localized bitmap fonts (rendered from Windows fonts: Aharoni, Frank Ruehl, David) |
 | Name and logo | The game is called **טמבל רץ**: on the phone's home screen (app label in `resources.arsc`), in the Hebrew text, and in a newly drawn main-menu logo |
+| Matching the game's style | The Hebrew logo, idol title and end-of-run messages are filled with the colour and grain of the game's own lettering. At build time `scripts/artfill.py` samples it from your copy, so nothing from the game is stored here. The logo has rough carved edges and drips |
 | End of run | "High Score! / Nice Job! / Try Again!" art replaced with "שיא חדש! / כל הכבוד! / נסה שוב!" |
 | Main menu | New Hebrew title art: "קח את הפסל אם אתה מעז! / שחק!" (drawn by the patcher with the Aharoni font) |
 | Look | New outfits: Guy (light blue shirt, navy trousers, brown hair), Scarlett (wine trousers, teal jacket), Barry (olive uniform), Zack (crimson kit), Karma (emerald dress, sky-blue blossoms), Francisco (blued-steel armour) |

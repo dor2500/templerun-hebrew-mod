@@ -13,7 +13,7 @@ MESSAGES = {
 }
 
 
-def draw_label(text, w, h):
+def draw_label(text, w, h, fill_tex=None):
     S = 4
     W, H = w * S, h * S
     vis = get_display(text)
@@ -37,6 +37,8 @@ def draw_label(text, w, h):
     rgb[..., 1] = 236 - 70 * yy
     rgb[..., 2] = 170 - 110 * yy
     fill = Image.fromarray(rgb.astype(np.uint8))
+    if fill_tex is not None:          # the game's own lettering texture, sampled at build time
+        fill = fill_tex.convert('RGB').resize((W, H))
     out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     ol = Image.new('RGBA', (W, H), (40, 18, 6, 255))
     ol.putalpha(outline)
@@ -49,12 +51,15 @@ def draw_label(text, w, h):
 
 def apply(atlas):
     im = atlas.convert('RGBA')
+    import artfill
+    texs = {r: artfill.texture_from(im.crop((r[0], r[1], r[0] + r[2], r[1] + r[3])), (r[2], r[3]), min_v=0.5)
+            for r in MESSAGES}
     arr = np.array(im)
     for (x, y, w, h), text in MESSAGES.items():
         arr[y:y + h, x:x + w] = 0
     im = Image.fromarray(arr, 'RGBA')
     for (x, y, w, h), text in MESSAGES.items():
-        im.alpha_composite(draw_label(text, w, h), (x, y))
+        im.alpha_composite(draw_label(text, w, h, texs[(x, y, w, h)]), (x, y))
     return im
 
 
