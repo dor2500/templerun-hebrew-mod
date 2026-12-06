@@ -26,6 +26,12 @@ New art drawn by the patcher (all original):
 </p>
 
 <p align="center">
+  <img src="docs/images/road.jpg" width="200" alt="A road centre line on the temple path">
+  <img src="docs/images/road-far.jpg" width="200" alt="The road runs into the distance">
+  <img src="docs/images/station-sign.jpg" width="300" alt="Station sign on the ledges">
+</p>
+
+<p align="center">
   <img src="docs/images/logo-in-game.jpg" width="420" alt="The טמבל רץ logo in the game">
 </p>
 
@@ -46,6 +52,7 @@ New art drawn by the patcher (all original):
 | Main menu | New Hebrew title art: "קח את הפסל אם אתה מעז! / שחק!" (drawn by the patcher with the Aharoni font) |
 | Look | New outfits: Guy (light blue shirt, navy trousers, brown hair), Scarlett (wine trousers, teal jacket), Barry (olive uniform), Zack (crimson kit), Karma (emerald dress, sky-blue blossoms), Francisco (blued-steel armour) |
 | World | Temple stone shifts from mossy green to golden "Jerusalem stone"; jungle moss and leaves turn autumn amber; wing and fire power-up effects turn violet; the demon monkeys get red desert-fox fur |
+| Things that do not belong in a temple | Highway paint on the temple path (a white dashed centre line), blue "תחנת טמבל רץ" station signs with a little train on the gate ledges, and red "טמבל היה פה" graffiti on the walls at the turns. All drawn from scratch by `scripts/decals.py` |
 | New character | **Ariel (אריאל)**, an Israeli desert explorer, in Montana Smith's slot: white/sky-blue shirt, olive trousers, sand hat, black hair, a newly drawn portrait, and a Hebrew name and bio. In the game he is a new paint job on the existing explorer model, so the body shape is the original one |
 
 ## How it works

@@ -155,7 +155,8 @@ for pid, fn in ((67, restyle_runner), (61, restyle_stone), (58, restyle_scarlett
     t.set_image(fn(t.image), target_format=t.m_TextureFormat)
     t.save()
     print('restyled', t.m_Name)
-EXTERNAL = {'wallTexture': restyle_stone, 'treeTexture': restyle_trees}
+import decals   # road markings, station sign, graffiti
+EXTERNAL = {'wallTexture': lambda i: decals.apply(restyle_stone(i)), 'treeTexture': restyle_trees}
 for o in env.objects:
     if o.type.name == 'Texture2D' and o.assets_file.name != 'sharedassets0.assets':
         t = o.read()
