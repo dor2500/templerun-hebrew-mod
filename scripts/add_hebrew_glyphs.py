@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 S = sys.argv[1]          # work dir
 OUT = sys.argv[2]
+THEME = sys.argv[3] if len(sys.argv) > 3 else 'golden'   # golden | ice | lava
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parse_uifont import parse, build
 
@@ -147,21 +148,27 @@ for pid in (49, 55):
 # original restyle: new outfits, Ariel, golden temple stone, autumn trees, violet effects
 from restyle import (restyle_runner, restyle_stone, restyle_scarlett, restyle_barry, restyle_zack,
                      restyle_karma, restyle_francisco, make_ariel, restyle_effects, restyle_trees,
-                     restyle_monkeys)
-for pid, fn in ((67, restyle_runner), (61, restyle_stone), (58, restyle_scarlett), (75, restyle_barry),
+                     restyle_monkeys, hawaii_runner)
+import themes
+stone_fn, trees_fn, monkeys_fn = themes.get(THEME)
+print('theme:', THEME)
+for pid, fn in ((67, hawaii_runner), (61, stone_fn), (58, restyle_scarlett), (75, restyle_barry),
                 (66, restyle_zack), (71, restyle_karma), (73, restyle_francisco), (86, make_ariel),
-                (87, restyle_effects), (56, restyle_monkeys)):
+                (87, restyle_effects), (56, monkeys_fn)):
     t = objs[pid].read()
     t.set_image(fn(t.image), target_format=t.m_TextureFormat)
     t.save()
     print('restyled', t.m_Name)
 import decals   # road markings, station sign, graffiti
-EXTERNAL = {'wallTexture': lambda i: decals.apply(restyle_stone(i)), 'treeTexture': restyle_trees}
+import death_bubbles
+EXTERNAL = {'wallTexture': lambda i: decals.apply(stone_fn(i)), 'treeTexture': trees_fn}
 for o in env.objects:
     if o.type.name == 'Texture2D' and o.assets_file.name != 'sharedassets0.assets':
         t = o.read()
-        if t.m_Name in EXTERNAL and len(o.assets_file.name) == 32:
-            t.set_image(EXTERNAL[t.m_Name](t.image), target_format=t.m_TextureFormat)
+        is_death = 'eathIllustration' in t.m_Name
+        if (t.m_Name in EXTERNAL or is_death) and len(o.assets_file.name) == 32:
+            fn = (lambda i, n=t.m_Name: death_bubbles.apply(i, n)) if is_death else EXTERNAL[t.m_Name]
+            t.set_image(fn(t.image), target_format=t.m_TextureFormat)
             t.save()
             os.makedirs(OUT, exist_ok=True)
             open(OUT + '/' + o.assets_file.name, 'wb').write(o.assets_file.save())

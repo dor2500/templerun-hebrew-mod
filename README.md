@@ -16,6 +16,30 @@ You supply the game file yourself (`.apkm`). The script patches it on your machi
   <img src="docs/images/characters-ariel.jpg" width="200" alt="Character list with Ariel">
 </p>
 
+## Worlds
+
+Pick a world when you build: in the window (the **עולם** list) or with `--theme`.
+
+<p align="center"><img src="docs/images/worlds.jpg" width="820" alt="Golden, ice, lava and neon worlds in the game"></p>
+
+| World | `--theme` | Look |
+|---|---|---|
+| מקדש זהב | `golden` (default) | Golden "Jerusalem stone", autumn jungle, desert-fox monkeys |
+| מקדש קרח | `ice` | Blue-white frozen stone, snow instead of moss, frosted trees, white snow-monkeys |
+| הר געש | `lava` | Black basalt with glowing orange cracks, burning moss, charred trees |
+| ניאון לילה | `neon` | Dark stone with cyan glowing joints, magenta moss, purple monkeys |
+| מדבר | `desert` | Pale sun-bleached sandstone, dry grass, sand-coloured monkeys |
+| ממתקים | `candy` | Pastel pink stone, mint "frosting", pink monkeys |
+| רעלים | `toxic` | Dark green stone with radioactive glowing slime |
+
+Golden, ice, lava and neon were checked in the game on the emulator. Desert, candy and toxic were checked on the texture only:
+
+<p align="center"><img src="docs/images/worlds-preview.png" width="600" alt="Desert, candy and toxic textures"></p>
+
+```powershell
+python build.py "C:\path	o	emple-run.apkm" --theme ice --install
+```
+
 New art drawn by the patcher (all original):
 
 <p align="center">
@@ -23,6 +47,11 @@ New art drawn by the patcher (all original):
   <img src="docs/images/idol-title.png" width="160" alt="Hebrew idol title">
   <img src="docs/images/ariel-portrait.png" width="120" alt="Ariel portrait">
   <img src="docs/images/messages.png" width="200" alt="Hebrew end-of-run messages">
+</p>
+
+<p align="center">
+  <img src="docs/images/hawaii-shirt.jpg" width="220" alt="Guy in a Hawaiian shirt">
+  <img src="docs/images/death-bubbles.png" width="360" alt="Speech bubbles for the game-over pictures">
 </p>
 
 <p align="center">
@@ -53,6 +82,8 @@ New art drawn by the patcher (all original):
 | Look | New outfits: Guy (light blue shirt, navy trousers, brown hair), Scarlett (wine trousers, teal jacket), Barry (olive uniform), Zack (crimson kit), Karma (emerald dress, sky-blue blossoms), Francisco (blued-steel armour) |
 | World | Temple stone shifts from mossy green to golden "Jerusalem stone"; jungle moss and leaves turn autumn amber; wing and fire power-up effects turn violet; the demon monkeys get red desert-fox fur |
 | Things that do not belong in a temple | Highway paint on the temple path (a white dashed centre line), blue "תחנת טמבל רץ" station signs with a little train on the gate ledges, and red "טמבל היה פה" graffiti on the walls at the turns. All drawn from scratch by `scripts/decals.py` |
+| Hawaiian shirt | Guy runs in a flowered Hawaiian shirt |
+| Game-over pictures | Every death picture gets a comic speech bubble ("אופס!", "איפה ההגה?!", "הרכבת איחרה..." and more) |
 | New character | **Ariel (אריאל)**, an Israeli desert explorer, in Montana Smith's slot: white/sky-blue shirt, olive trousers, sand hat, black hair, a newly drawn portrait, and a Hebrew name and bio. In the game he is a new paint job on the existing explorer model, so the body shape is the original one |
 
 ## How it works
@@ -69,7 +100,7 @@ New art drawn by the patcher (all original):
 Double-click **`TempleRunHebrew.cmd`**. It opens a small Hebrew window with two buttons:
 
 - **בדוק עדכונים** (check for updates): compares `VERSION` with the latest [GitHub release](https://github.com/dor2500/templerun-hebrew-mod/releases). If there is a newer one, it downloads it and replaces the patcher files (your `work\` folder is kept).
-- **בנה והתקן בטלפון** (build and install): pick your `.apkm` once. It then runs the build and installs on the phone connected by USB.
+- **בנה והתקן בטלפון** (build and install): pick your `.apkm` once and choose a world. It then runs the build and installs on the phone connected by USB.
 
 You still need the requirements below.
 

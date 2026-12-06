@@ -1,6 +1,6 @@
 """Build the Hebrew Temple Run mod from YOUR OWN copy of the game.
 
-    python build.py <path to Temple Run .apkm> [--work DIR] [--install]
+    python build.py <path to Temple Run .apkm> [--work DIR] [--install] [--theme golden|ice|lava|desert|candy|neon|toxic]
 
 Nothing from the game is stored in this repository: the script unpacks the
 .apkm you supply, patches it, and writes signed APKs to <work>/out.
@@ -88,6 +88,8 @@ def main():
     ap.add_argument('apkm')
     ap.add_argument('--work', default=os.path.join(ROOT, 'work'))
     ap.add_argument('--install', action='store_true', help='adb install-multiple the result')
+    ap.add_argument('--theme', choices=('golden', 'ice', 'lava', 'desert', 'candy', 'neon', 'toxic'), default='golden',
+                    help='world look (see scripts/themes.py)')
     a = ap.parse_args()
     work = os.path.abspath(a.work)
     if os.path.exists(os.path.join(work, 'trx')):
@@ -96,7 +98,10 @@ def main():
     catalog = zero_catalog_crc(work)
     py = [sys.executable, '-I']
     run(*py, os.path.join(SCRIPTS, 'build_he.py'), work, 'russian')
-    run(*py, os.path.join(SCRIPTS, 'add_hebrew_glyphs.py'), work, os.path.join(work, 'mod_data'))
+    mod_data = os.path.join(work, 'mod_data')
+    if os.path.exists(mod_data):
+        shutil.rmtree(mod_data)
+    run(*py, os.path.join(SCRIPTS, 'add_hebrew_glyphs.py'), work, mod_data, a.theme)
     rootdir = os.path.join(work, 'mod_root')
     os.makedirs(rootdir, exist_ok=True)
     run(*py, os.path.join(SCRIPTS, 'app_label.py'), os.path.join(work, 'tr', 'base.apk'),

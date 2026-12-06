@@ -175,6 +175,46 @@ def restyle_monkeys(img):
     return _back(hsv, alpha)
 
 
+def hawaii_runner(img):
+    """Guy's new outfit, plus a Hawaiian flower print on the shirt."""
+    from PIL import ImageDraw
+    hsv, _ = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    h, w = H.shape
+    yy, xx = np.mgrid[0:h, 0:w] / np.array([h, w]).reshape(2, 1, 1)
+    skin = (H > 8) & (H < 38) & (Sa > 0.25)
+    shirt = (xx > 0.405) & (xx < 0.655) & ~skin & (V > 0.35)
+    shirt = np.asarray(Image.fromarray((shirt * 255).astype(np.uint8)).filter(
+        __import__('PIL.ImageFilter', fromlist=['x']).MinFilter(3))) > 127
+    out = restyle_runner(img).convert('RGBA')
+    S = 4
+    layer = Image.new('RGBA', (w * S, h * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    rng = np.random.default_rng(21)
+    pts = np.argwhere(shirt)
+    cols = [(255, 90, 140, 255), (255, 230, 70, 255), (255, 255, 255, 255), (255, 120, 40, 255)]
+    for _ in range(int(len(pts) / 70)):
+        y, x = pts[rng.integers(len(pts))]
+        r = rng.uniform(2.2, 3.6) * S
+        c = cols[rng.integers(len(cols))]
+        cx, cy = x * S, y * S
+        for k in range(5):
+            a = k * 2 * np.pi / 5 + rng.uniform(0, 1)
+            px, py = cx + np.cos(a) * r * 0.8, cy + np.sin(a) * r * 0.8
+            d.ellipse([px - r * 0.55, py - r * 0.55, px + r * 0.55, py + r * 0.55], fill=c)
+        d.ellipse([cx - r * 0.35, cy - r * 0.35, cx + r * 0.35, cy + r * 0.35], fill=(250, 200, 40, 255))
+        # a leaf
+        lx, ly = cx + r * 1.4, cy + r * 0.6
+        d.ellipse([lx - r * 0.9, ly - r * 0.35, lx + r * 0.9, ly + r * 0.35], fill=(40, 150, 70, 255))
+    layer = layer.resize((w, h), Image.LANCZOS)
+    a = np.asarray(layer.split()[3], np.float32) / 255 * shirt
+    lum = np.asarray(img.convert('L'), np.float32) / 255
+    rgb = np.asarray(layer.convert('RGB'), np.float32) * (0.6 + 0.5 * lum)[..., None]
+    o = np.asarray(out, np.float32).copy()
+    o[..., :3] = o[..., :3] * (1 - a[..., None]) + rgb.clip(0, 255) * a[..., None]
+    return Image.fromarray(o.astype(np.uint8), 'RGBA')
+
+
 if __name__ == '__main__':
     import sys
     d = sys.argv[1]

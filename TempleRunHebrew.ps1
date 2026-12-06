@@ -59,6 +59,21 @@ $btnBrowse.Size = New-Object Drawing.Size(90, 28)
 $btnBrowse.Location = New-Object Drawing.Point(430, 164)
 $form.Controls.Add($btnBrowse)
 
+$lblTheme = New-Object Windows.Forms.Label
+$lblTheme.Text = 'עולם:'
+$lblTheme.AutoSize = $true
+$lblTheme.Location = New-Object Drawing.Point(240, 214)
+$form.Controls.Add($lblTheme)
+
+$cmbTheme = New-Object Windows.Forms.ComboBox
+$cmbTheme.DropDownStyle = 'DropDownList'
+$cmbTheme.Size = New-Object Drawing.Size(150, 28)
+$cmbTheme.Location = New-Object Drawing.Point(300, 210)
+$Themes = [ordered]@{ 'מקדש זהב' = 'golden'; 'מקדש קרח' = 'ice'; 'הר געש (לבה)' = 'lava'; 'מדבר' = 'desert'; 'ממתקים' = 'candy'; 'ניאון לילה' = 'neon'; 'רעלים' = 'toxic' }
+foreach ($k in $Themes.Keys) { [void]$cmbTheme.Items.Add($k) }
+$cmbTheme.SelectedIndex = 0
+$form.Controls.Add($cmbTheme)
+
 $btnBuild = New-Object Windows.Forms.Button
 $btnBuild.Text = 'בנה והתקן בטלפון'
 $btnBuild.Size = New-Object Drawing.Size(200, 40)
@@ -78,7 +93,12 @@ $form.Controls.Add($log)
 
 function Write-Log($s) { $log.AppendText("$s`r`n"); [Windows.Forms.Application]::DoEvents() }
 
-if (Test-Path $SettingsFile) { $txtApkm.Text = (Get-Content $SettingsFile -Raw | ConvertFrom-Json).apkm }
+if (Test-Path $SettingsFile) {
+    $saved = Get-Content $SettingsFile -Raw | ConvertFrom-Json
+    $txtApkm.Text = $saved.apkm
+    $i = @($Themes.Values).IndexOf([string]$saved.theme)
+    if ($i -ge 0) { $cmbTheme.SelectedIndex = $i }
+}
 
 $btnBrowse.Add_Click({
     $dlg = New-Object Windows.Forms.OpenFileDialog
@@ -118,11 +138,12 @@ $btnBuild.Add_Click({
     $apkm = $txtApkm.Text
     if (-not (Test-Path $apkm)) { [Windows.Forms.MessageBox]::Show('בחר קודם את קובץ ה-.apkm של המשחק.') | Out-Null; return }
     New-Item -ItemType Directory (Join-Path $Root 'work') -Force | Out-Null
-    @{ apkm = $apkm } | ConvertTo-Json | Set-Content $SettingsFile
+    $theme = $Themes[$cmbTheme.SelectedItem]
+    @{ apkm = $apkm; theme = $theme } | ConvertTo-Json | Set-Content $SettingsFile
     $btnBuild.Enabled = $false; $btnUpdate.Enabled = $false
     try {
-        Write-Log 'Building (a few minutes)...'
-        $psi = New-Object Diagnostics.ProcessStartInfo 'python', "-u `"$(Join-Path $Root 'build.py')`" `"$apkm`" --install"
+        Write-Log "Building, world: $theme (a few minutes)..." 
+        $psi = New-Object Diagnostics.ProcessStartInfo 'python', "-u `"$(Join-Path $Root 'build.py')`" `"$apkm`" --install --theme $theme"
         $psi.WorkingDirectory = $Root
         $psi.UseShellExecute = $false
         $psi.RedirectStandardOutput = $true
