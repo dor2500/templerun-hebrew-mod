@@ -117,7 +117,9 @@ def main():
     run(*py, os.path.join(SCRIPTS, 'repack2.py'), os.path.join(work, 'tr', 'base.apk'), base_u, bundle, catalog,
         os.path.join(work, 'mod_data'), rootdir)
     apks = [(base_u, 'base.apk')]
-    so_patchers = []
+    sys.path.insert(0, SCRIPTS)
+    from update_link import patch_so as patch_update_link
+    so_patchers = [patch_update_link]
     if a.unlimited_coins:
         sys.path.insert(0, SCRIPTS)
         from unlimited_coins import patch_so as patch_coins
