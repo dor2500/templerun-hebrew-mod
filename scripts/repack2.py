@@ -1,4 +1,6 @@
 import zipfile,sys,os,glob,re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from update_link import patch_metadata
 src,dst,bundle,catalog,datadir=sys.argv[1:6]
 rootdir=sys.argv[6] if len(sys.argv)>6 else None
 extra={'assets/bin/Data/'+os.path.basename(f):f for f in glob.glob(datadir+'/*') if 'split' not in f}
@@ -14,6 +16,7 @@ for i in zi.infolist():
     if re.match(r'assets/bin/Data/sharedassets0\.assets\.split\d+$',fn):
         split_ct=i.compress_type; continue
     data=open(rmap[fn],'rb').read() if fn in rmap else zi.read(i)
+    if fn == 'assets/bin/Data/Managed/Metadata/global-metadata.dat': data = patch_metadata(data)
     ni=zipfile.ZipInfo(fn,i.date_time); ni.compress_type=i.compress_type; ni.external_attr=i.external_attr; zo.writestr(ni,data)
 n=len(glob.glob(datadir+'/sharedassets0.assets.split*'))
 for k in range(n):

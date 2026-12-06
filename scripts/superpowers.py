@@ -8,10 +8,12 @@ import struct
 ARM64_RET_FALSE = struct.pack('<II', 0x52800000, 0xD65F03C0)   # mov w0, #0; ret
 ARM64_RET_100 = struct.pack('<II', 0x52800C80, 0xD65F03C0)     # mov w0, #100; ret
 ARM64_RET_VOID = struct.pack('<I', 0xD65F03C0)                 # ret
+ARM64_RET_1000 = struct.pack('<II', 0x52807D00, 0xD65F03C0)    # mov w0, #1000; ret
 
 ARMV7_RET_FALSE = struct.pack('<II', 0xE3A00000, 0xE12FFF1E)   # mov r0, #0; bx lr
 ARMV7_RET_100 = struct.pack('<II', 0xE3A00064, 0xE12FFF1E)     # mov r0, #100; bx lr
 ARMV7_RET_VOID = struct.pack('<I', 0xE12FFF1E)                 # bx lr
+ARMV7_RET_1000 = struct.pack('<II', 0xE30003E8, 0xE12FFF1E)    # movw r0, #1000; bx lr
 
 PATCHES = {
     'lib/arm64-v8a/libil2cpp.so': [
@@ -20,6 +22,7 @@ PATCHES = {
         ('AllowSwipeStumbleDeath', 0x129D0D0, bytes.fromhex('fe0f1ef8f44f01a9b4bf00b0d3b000b0'), ARM64_RET_FALSE),
         ('GetScoreMulitplier', 0x12B184C, bytes.fromhex('fe0f1ff88a06009400280011fe0741f8'), ARM64_RET_100),
         ('Stumble', 0x12BDE50, bytes.fromhex('e923bd6dfe0b00f9f44f02a9b4be00b0'), ARM64_RET_VOID),
+        ('ResurrectionBoostDistance', 0x1297590, bytes.fromhex('fe0f1ef8f44f01a9d4bf00f0f3b000f0'), ARM64_RET_1000),
     ],
     'lib/armeabi-v7a/libil2cpp.so': [
         ('AllowFallOnCliffs', 0xA71598, bytes.fromhex('10402de95c409fe504408fe00000d4e5'), ARMV7_RET_FALSE),
@@ -27,6 +30,7 @@ PATCHES = {
         ('AllowSwipeStumbleDeath', 0xA78060, bytes.fromhex('10402de95c409fe504408fe00000d4e5'), ARMV7_RET_FALSE),
         ('GetScoreMulitplier', 0xA92540, bytes.fromhex('00482de9af0700eb0a0080e20088bde8'), ARMV7_RET_100),
         ('Stumble', 0xAA23C0, bytes.fromhex('70402de9068b2dedf4519fe50040a0e1'), ARMV7_RET_VOID),
+        ('ResurrectionBoostDistance', 0xA70BD4, bytes.fromhex('10402de95c409fe504408fe00000d4e5'), ARMV7_RET_1000),
     ],
 }
 

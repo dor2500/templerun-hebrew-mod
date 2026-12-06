@@ -138,12 +138,12 @@ t.save()
 print('messages: hebrew end-of-run messages drawn')
 
 # Ariel: original portrait in both character-portrait atlases
-import ariel_portrait
+import ariel_portrait, subway_characters
 for pid in (49, 55):
     t = objs[pid].read()
-    t.set_image(ariel_portrait.apply(t.image), target_format=t.m_TextureFormat)
+    t.set_image(subway_characters.apply(ariel_portrait.apply(t.image)), target_format=t.m_TextureFormat)
     t.save()
-    print('portrait: ariel drawn into', t.m_Name)
+    print('portrait: ariel + subway surfers drawn into', t.m_Name)
 
 # original restyle: new outfits, Ariel, golden temple stone, autumn trees, violet effects
 from restyle import (restyle_runner, restyle_stone, restyle_scarlett, restyle_barry, restyle_zack,
