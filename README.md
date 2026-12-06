@@ -22,6 +22,12 @@ New art drawn by the patcher (all original):
   <img src="docs/images/logo.png" width="300" alt="טמבל רץ logo">
   <img src="docs/images/idol-title.png" width="160" alt="Hebrew idol title">
   <img src="docs/images/ariel-portrait.png" width="120" alt="Ariel portrait">
+  <img src="docs/images/messages.png" width="200" alt="Hebrew end-of-run messages">
+</p>
+
+<p align="center">
+  <img src="docs/images/launcher.png" width="120" alt="App name on the home screen">
+  <img src="docs/images/monkeys-before-after.png" width="300" alt="Monkey fur before and after">
 </p>
 
 ## What the mod changes
@@ -30,10 +36,11 @@ New art drawn by the patcher (all original):
 |---|---|
 | Text | All ~1,000 UI strings translated into Hebrew, right-to-left, with lines broken by the patcher |
 | Fonts | 27 Hebrew letters added to the game's four localized bitmap fonts (rendered from Windows fonts: Aharoni, Frank Ruehl, David) |
-| Name and logo | The game is called **טמבל רץ** in the Hebrew text, and the main-menu logo is a new drawn "טמבל רץ" logo |
+| Name and logo | The game is called **טמבל רץ**: on the phone's home screen (app label in `resources.arsc`), in the Hebrew text, and in a newly drawn main-menu logo |
+| End of run | "High Score! / Nice Job! / Try Again!" art replaced with "שיא חדש! / כל הכבוד! / נסה שוב!" |
 | Main menu | New Hebrew title art: "קח את הפסל אם אתה מעז! / שחק!" (drawn by the patcher with the Aharoni font) |
 | Look | New outfits: Guy (light blue shirt, navy trousers, brown hair), Scarlett (wine trousers, teal jacket), Barry (olive uniform), Zack (crimson kit), Karma (emerald dress, sky-blue blossoms), Francisco (blued-steel armour) |
-| World | Temple stone shifts from mossy green to golden "Jerusalem stone"; jungle moss and leaves turn autumn amber; wing and fire power-up effects turn violet |
+| World | Temple stone shifts from mossy green to golden "Jerusalem stone"; jungle moss and leaves turn autumn amber; wing and fire power-up effects turn violet; the demon monkeys get red desert-fox fur |
 | New character | **Ariel (אריאל)**, an Israeli desert explorer, in Montana Smith's slot: white/sky-blue shirt, olive trousers, sand hat, black hair, a newly drawn portrait, and a Hebrew name and bio. In the game he is a new paint job on the existing explorer model, so the body shape is the original one |
 
 ## How it works

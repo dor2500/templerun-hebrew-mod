@@ -1,9 +1,12 @@
 import zipfile,sys,os,glob,re
 src,dst,bundle,catalog,datadir=sys.argv[1:6]
+rootdir=sys.argv[6] if len(sys.argv)>6 else None
 extra={'assets/bin/Data/'+os.path.basename(f):f for f in glob.glob(datadir+'/*') if 'split' not in f}
 zi=zipfile.ZipFile(src); zo=zipfile.ZipFile(dst,'w')
 rmap={'assets/aa/Android/'+os.path.basename(bundle):bundle,'assets/aa/catalog.json':catalog}
 rmap.update(extra); print('extra',list(extra))
+if rootdir:
+    rmap.update({os.path.basename(f):f for f in glob.glob(rootdir+'/*')})
 split_ct=None
 for i in zi.infolist():
     fn=i.filename

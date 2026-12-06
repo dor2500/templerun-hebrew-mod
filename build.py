@@ -97,10 +97,14 @@ def main():
     py = [sys.executable, '-I']
     run(*py, os.path.join(SCRIPTS, 'build_he.py'), work, 'russian')
     run(*py, os.path.join(SCRIPTS, 'add_hebrew_glyphs.py'), work, os.path.join(work, 'mod_data'))
+    rootdir = os.path.join(work, 'mod_root')
+    os.makedirs(rootdir, exist_ok=True)
+    run(*py, os.path.join(SCRIPTS, 'app_label.py'), os.path.join(work, 'tr', 'base.apk'),
+        os.path.join(rootdir, 'resources.arsc'))
     bundle = glob.glob(os.path.join(work, 'mod', '*.bundle'))[0]
     base_u = os.path.join(work, 'base_unsigned.apk')
     run(*py, os.path.join(SCRIPTS, 'repack2.py'), os.path.join(work, 'tr', 'base.apk'), base_u, bundle, catalog,
-        os.path.join(work, 'mod_data'))
+        os.path.join(work, 'mod_data'), rootdir)
     apks = [(base_u, 'base.apk')]
     for split in sorted(glob.glob(os.path.join(work, 'tr', 'split_config.*.apk'))):
         stripped = os.path.join(work, os.path.basename(split).replace('.apk', '_unsigned.apk'))

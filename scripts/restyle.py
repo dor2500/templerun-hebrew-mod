@@ -166,6 +166,15 @@ def restyle_effects(img):
     return _back(hsv, alpha)
 
 
+def restyle_monkeys(img):
+    """Dark olive demon-monkey fur -> red desert-fox fur; eyes and teeth stay."""
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    fur = (V > 0.06) & (V < 0.8) & (Sa > 0.08)
+    _recolor(hsv, fur, 20, 1.6, 0.25, 1.7, 0.8)
+    return _back(hsv, alpha)
+
+
 if __name__ == '__main__':
     import sys
     d = sys.argv[1]
