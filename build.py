@@ -90,6 +90,8 @@ def main():
     ap.add_argument('--install', action='store_true', help='adb install-multiple the result')
     ap.add_argument('--theme', choices=('golden', 'ice', 'lava', 'desert', 'candy', 'neon', 'toxic'), default='golden',
                     help='world look (see scripts/themes.py)')
+    ap.add_argument('--unlimited-coins', action='store_true',
+                    help='patch RecordManager.GetCoinCount to return 99,999,999')
     a = ap.parse_args()
     work = os.path.abspath(a.work)
     if os.path.exists(os.path.join(work, 'trx')):
@@ -111,15 +113,23 @@ def main():
     run(*py, os.path.join(SCRIPTS, 'repack2.py'), os.path.join(work, 'tr', 'base.apk'), base_u, bundle, catalog,
         os.path.join(work, 'mod_data'), rootdir)
     apks = [(base_u, 'base.apk')]
+    if a.unlimited_coins:
+        sys.path.insert(0, SCRIPTS)
+        from unlimited_coins import patch_so
+    else:
+        patch_so = None
     for split in sorted(glob.glob(os.path.join(work, 'tr', 'split_config.*.apk'))):
         stripped = os.path.join(work, os.path.basename(split).replace('.apk', '_unsigned.apk'))
         zi, zo = zipfile.ZipFile(split), zipfile.ZipFile(stripped, 'w')
         for i in zi.infolist():
             if re.match(r'META-INF/.*\.(SF|RSA|EC|DSA|MF)$', i.filename):
                 continue
+            data = zi.read(i.filename)
+            if patch_so is not None:
+                data = patch_so(i.filename, data)
             ni = zipfile.ZipInfo(i.filename, i.date_time)
             ni.compress_type, ni.external_attr = i.compress_type, i.external_attr
-            zo.writestr(ni, zi.read(i))
+            zo.writestr(ni, data)
         zo.close()
         apks.append((stripped, os.path.basename(split)))
     out = sign(work, apks)
