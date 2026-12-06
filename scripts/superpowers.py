@@ -50,6 +50,8 @@ PATCHES = {
         ('StartGameAutoPlay', 0xA660E0, bytes.fromhex('f04f2de904d04de2'), bytes.fromhex('5f2f00ea')),
         ('StartRunVelocity', 0xA781BC, bytes.fromhex('10402de95c409fe504408fe00000d4e5'), bytes.fromhex('000000e3340344e3100a00ee1eff2fe1')),
         ('MaxRunVelocity', 0xA78230, bytes.fromhex('10402de95c409fe504408fe00000d4e5'), bytes.fromhex('000000e3b40344e3100a00ee1eff2fe1')),
+        ('StumbleSlowDownPercent', 0xA782A4, bytes.fromhex('10402de95c409fe504408fe00000d4e5'), bytes.fromhex('000000e3800f43e3100a00ee1eff2fe1')),
+        ('ResurrectionSlowDownPercent', 0xA70C48, bytes.fromhex('10402de95c409fe504408fe00000d4e5'), bytes.fromhex('000000e3800f43e3100a00ee1eff2fe1')),
     ],
 }
 

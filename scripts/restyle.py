@@ -282,3 +282,37 @@ def restyle_goku(img):
     H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
     _recolor(hsv, (V > 0.25) & (Sa > 0.2), 26, 0.5, 0.78, 1.15, 0.95)
     return _back(hsv, alpha)
+
+
+def restyle_elsa(img):
+    """Ghost of Roanoke -> Elsa icy sky-blue & frost white."""
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    _recolor(hsv, V > 0.2, 198, 0.35, 0.42, 1.25, 0.72)
+    return _back(hsv, alpha)
+
+
+def restyle_flash(img):
+    """Nidhi Nirmal -> Flash crimson red & gold accents."""
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    _recolor(hsv, (Sa > 0.2) & (V > 0.2), 2, 0.6, 0.72, 1.1, 0.92)
+    return _back(hsv, alpha)
+
+
+def restyle_superman(img):
+    """Chronos -> Superman royal blue & crimson."""
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    _recolor(hsv, V > 0.35, 222, 0.5, 0.65, 1.1, 0.88)
+    _recolor(hsv, (V <= 0.35) & (V > 0.12), 2, 0.5, 0.7, 1.05, 0.9)
+    return _back(hsv, alpha)
+
+
+def restyle_luffy(img):
+    """Simone -> Luffy red vest & straw-gold."""
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    _recolor(hsv, (V > 0.2) & (V < 0.65), 4, 0.5, 0.7, 1.1, 0.9)
+    _recolor(hsv, V >= 0.65, 48, 0.4, 0.55, 1.08, 0.8)
+    return _back(hsv, alpha)
