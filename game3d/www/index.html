@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>טמבל רץ 3D — גרסת העל</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-top">
+      <div class="hud-score-box">
+        <div class="hud-score" id="hud-score">0</div>
+        <div class="hud-sub" id="hud-sub">🪙 99,999,999 | x100</div>
+      </div>
+      <button class="hud-pause" id="btn-pause">⏸</button>
+    </div>
+    <div class="hud-powers" id="hud-powers"></div>
+  </div>
+
+  <!-- Main Menu -->
+  <div id="screen-menu" class="screen active">
+    <img src="logo.png" alt="טמבל רץ" class="logo-img" />
+    <div class="coin-pill">🪙 99,999,999</div>
+    <div class="menu-center">
+      <div id="menu-status" style="font-size:15px;color:#ffe599;font-weight:700;text-shadow:0 2px 6px #000"></div>
+      <button class="play-btn" id="btn-play">שחק!</button>
+    </div>
+    <div class="menu-grid">
+      <button class="parchment-btn" id="btn-shop">⚡ שדרוגים וכוחות (12)</button>
+      <button class="parchment-btn" id="btn-chars">🦸 דמויות (42)</button>
+      <button class="parchment-btn" id="btn-worlds">🌍 בחירת עולם (5)</button>
+      <button class="parchment-btn" id="btn-update">🔄 בדוק עדכונים</button>
+    </div>
+  </div>
+
+  <!-- Shop / Upgrades -->
+  <div id="screen-shop" class="screen">
+    <div class="coin-pill">🪙 99,999,999</div>
+    <div class="panel">
+      <h2 class="panel-title">⚡ שדרוגים וכישופים (12)</h2>
+      <div class="scroll-list" id="shop-list"></div>
+    </div>
+    <button class="parchment-btn" style="width:220px" onclick="showScreen('menu')">חזרה</button>
+  </div>
+
+  <!-- Characters -->
+  <div id="screen-chars" class="screen">
+    <div class="coin-pill">🪙 99,999,999 | 42/42 פתוח</div>
+    <div class="panel">
+      <h2 class="panel-title">🦸 בחירת דמות (42)</h2>
+      <div class="scroll-list" id="chars-list"></div>
+    </div>
+    <button class="parchment-btn" style="width:220px" onclick="showScreen('menu')">חזרה</button>
+  </div>
+
+  <!-- Worlds -->
+  <div id="screen-worlds" class="screen">
+    <div class="coin-pill">🌍 בחירת עולם</div>
+    <div class="panel">
+      <h2 class="panel-title">🌍 בחרו עולם למשחק</h2>
+      <div class="scroll-list" id="worlds-list"></div>
+    </div>
+    <button class="parchment-btn" style="width:220px" onclick="showScreen('menu')">חזרה</button>
+  </div>
+
+  <!-- Game Over -->
+  <div id="screen-over" class="screen">
+    <img src="logo.png" alt="טמבל רץ" class="logo-img" style="width:220px" />
+    <div class="panel" style="max-height:50vh;text-align:center;justify-content:center;gap:12px">
+      <h2 class="panel-title">💥 סוף ריצה!</h2>
+      <div id="over-score" style="font-size:28px;font-weight:900;color:#ffd74a">0</div>
+      <div id="over-msg" style="font-size:16px;color:#e8d7b2">כל הכבוד!</div>
+    </div>
+    <div class="menu-grid">
+      <button class="parchment-btn" id="btn-retry">🔁 שחק שוב</button>
+      <button class="parchment-btn" onclick="showScreen('menu')">🏠 תפריט ראשי</button>
+    </div>
+  </div>
+
+  <script src="three.min.js"></script>
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

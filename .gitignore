@@ -7,3 +7,6 @@ __pycache__/
 
 launcher/bin/
 launcher/obj/
+
+game3d/pc/bin/
+game3d/pc/obj/
