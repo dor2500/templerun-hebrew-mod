@@ -92,6 +92,8 @@ def main():
                     help='world look (see scripts/themes.py)')
     ap.add_argument('--unlimited-coins', action='store_true',
                     help='patch RecordManager.GetCoinCount to return 99,999,999')
+    ap.add_argument('--no-ads', action='store_true',
+                    help='patch RecordManager.GetNoAds to return true')
     a = ap.parse_args()
     work = os.path.abspath(a.work)
     if os.path.exists(os.path.join(work, 'trx')):
@@ -113,11 +115,15 @@ def main():
     run(*py, os.path.join(SCRIPTS, 'repack2.py'), os.path.join(work, 'tr', 'base.apk'), base_u, bundle, catalog,
         os.path.join(work, 'mod_data'), rootdir)
     apks = [(base_u, 'base.apk')]
+    so_patchers = []
     if a.unlimited_coins:
         sys.path.insert(0, SCRIPTS)
-        from unlimited_coins import patch_so
-    else:
-        patch_so = None
+        from unlimited_coins import patch_so as patch_coins
+        so_patchers.append(patch_coins)
+    if a.no_ads:
+        sys.path.insert(0, SCRIPTS)
+        from no_ads import patch_so as patch_no_ads
+        so_patchers.append(patch_no_ads)
     for split in sorted(glob.glob(os.path.join(work, 'tr', 'split_config.*.apk'))):
         stripped = os.path.join(work, os.path.basename(split).replace('.apk', '_unsigned.apk'))
         zi, zo = zipfile.ZipFile(split), zipfile.ZipFile(stripped, 'w')
@@ -125,8 +131,8 @@ def main():
             if re.match(r'META-INF/.*\.(SF|RSA|EC|DSA|MF)$', i.filename):
                 continue
             data = zi.read(i.filename)
-            if patch_so is not None:
-                data = patch_so(i.filename, data)
+            for patch_fn in so_patchers:
+                data = patch_fn(i.filename, data)
             ni = zipfile.ZipInfo(i.filename, i.date_time)
             ni.compress_type, ni.external_attr = i.compress_type, i.external_attr
             zo.writestr(ni, data)
