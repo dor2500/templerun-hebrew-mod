@@ -148,13 +148,13 @@ for pid in (49, 55):
 # original restyle: new outfits, Ariel, golden temple stone, autumn trees, violet effects
 from restyle import (restyle_runner, restyle_stone, restyle_scarlett, restyle_barry, restyle_zack,
                      restyle_karma, make_falafel, make_ariel, restyle_effects, restyle_trees,
-                     restyle_monkeys, hawaii_runner)
+                     restyle_monkeys, hawaii_runner, restyle_spongebob, restyle_spiderman, restyle_goku)
 import themes
 stone_fn, trees_fn, monkeys_fn = themes.get(THEME)
 print('theme:', THEME)
 for pid, fn in ((67, hawaii_runner), (61, stone_fn), (58, restyle_scarlett), (75, restyle_barry),
                 (66, restyle_zack), (71, restyle_karma), (73, make_falafel), (86, make_ariel),
-                (87, restyle_effects), (56, monkeys_fn)):
+                (87, restyle_effects), (56, monkeys_fn), (65, restyle_spongebob), (59, restyle_spiderman), (63, restyle_goku)):
     t = objs[pid].read()
     t.set_image(fn(t.image), target_format=t.m_TextureFormat)
     t.save()

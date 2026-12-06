@@ -256,3 +256,29 @@ if __name__ == '__main__':
     c = Image.new('RGBA', (512, 256)); c.paste(a, (0, 0)); c.paste(b, (256, 0)); c.resize((768, 384)).save(d + '/cmp_player.png')
     a = Image.open(d + '/tex_wallTexture.png').convert('RGBA').resize((384, 384)); b = Image.open(d + '/new_wallTexture.png').resize((384, 384))
     c = Image.new('RGBA', (768, 384)); c.paste(a, (0, 0)); c.paste(b, (384, 0)); c.save(d + '/cmp_wall.png')
+
+
+def restyle_spongebob(img):
+    """Nutcracker -> bright SpongeBob yellow & brown shorts."""
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    _recolor(hsv, V > 0.35, 54, 0.3, 0.72, 1.15, 0.95)
+    _recolor(hsv, (V <= 0.35) & (V > 0.12), 26, 0.4, 0.55, 1.0, 0.75)
+    return _back(hsv, alpha)
+
+
+def restyle_spiderman(img):
+    """Frost Pirate -> Spider-Man crimson red & royal blue."""
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    _recolor(hsv, (H > 160) & (H < 240) & (V > 0.35), 2, 0.5, 0.75, 1.1, 0.92)
+    _recolor(hsv, (V <= 0.35) & (Sa > 0.15), 225, 0.6, 0.65, 1.05, 0.9)
+    return _back(hsv, alpha)
+
+
+def restyle_goku(img):
+    """Kai Xiang -> Goku bright orange gi & golden aura."""
+    hsv, alpha = _hsv(img)
+    H, Sa, V = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    _recolor(hsv, (V > 0.25) & (Sa > 0.2), 26, 0.5, 0.78, 1.15, 0.95)
+    return _back(hsv, alpha)

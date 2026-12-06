@@ -12,7 +12,7 @@ CELLS = {
     'spongebob': (160, 240, 232, 339),   # Wally Nut
     'patrick': (91, 140, 175, 245),      # Sigur Frostbeard
     'spiderman': (90, 415, 195, 512),    # Frost Pirate
-    'batman': (419, 428, 487, 512),      # Edgar Twiggenbottom
+    'batman': (0, 48, 86, 140),      # Edgar Twiggenbottom
     'ironman': (89, 240, 165, 338),      # Karma Lee
     'goku': (89, 331, 165, 425),         # Kai Xiang
     'buzz': (89, 58, 165, 145),          # Selena Celeste (Astronaut)
