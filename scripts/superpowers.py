@@ -31,6 +31,8 @@ PATCHES = {
         ('DoubleCoinDistance', 0x1298468, bytes.fromhex('fe0f1ef8f44f01a9d4bf00d088ba4c39'), ARM64_RET_FALSE),
         ('TripleCoinDistance', 0x129850C, bytes.fromhex('fe0f1ef8f44f01a9d4bf00d088be4c39'), ARM64_RET_FALSE),
         ('MaxUpgradeLevel', 0x12B362C, bytes.fromhex('ff0301d1fe5f01a9f65702a9f44f03a9'), ARM64_RET_5),
+        ('AutoPlayTrampoline', 0x1298470, bytes.fromhex('d4bf00d088ba4c39'), bytes.fromhex('2800805208e40a3908a00b39fd7bbaa939deff17')),
+        ('StartGameAutoPlay', 0x128FD60, bytes.fromhex('fd7bbaa9fc6f01a9'), bytes.fromhex('c4210014')),
     ],
     'lib/armeabi-v7a/libil2cpp.so': [
         ('AllowFallOnCliffs', 0xA71598, bytes.fromhex('10402de95c409fe504408fe00000d4e5'), ARMV7_RET_FALSE),
@@ -42,6 +44,8 @@ PATCHES = {
         ('DoubleCoinDistance', 0xA71E5C, bytes.fromhex('30482de9a4509fe50040a0e105508fe0'), ARMV7_RET_FALSE),
         ('TripleCoinDistance', 0xA71F20, bytes.fromhex('30482de9a4509fe50040a0e105508fe0'), ARMV7_RET_FALSE),
         ('MaxUpgradeLevel', 0xA948A4, bytes.fromhex('f0412de908d04de250729fe50050a0e1'), ARMV7_RET_5),
+        ('AutoPlayTrampoline', 0xA71E64, bytes.fromhex('0040a0e105508fe0'), bytes.fromhex('0110a0e3f511c0e50c12c0e5f04f2de99ad0ffea')),
+        ('StartGameAutoPlay', 0xA660E0, bytes.fromhex('f04f2de904d04de2'), bytes.fromhex('5f2f00ea')),
     ],
 }
 
