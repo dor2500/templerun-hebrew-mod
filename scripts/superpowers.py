@@ -33,8 +33,8 @@ PATCHES = {
         ('MaxUpgradeLevel', 0x12B362C, bytes.fromhex('ff0301d1fe5f01a9f65702a9f44f03a9'), ARM64_RET_5),
         ('AutoPlayTrampoline', 0x1298470, bytes.fromhex('d4bf00d088ba4c39'), bytes.fromhex('280080521f2003d508a00b39fd7bbaa939deff17')),
         ('StartGameAutoPlay', 0x128FD60, bytes.fromhex('fd7bbaa9fc6f01a9'), bytes.fromhex('c4210014')),
-        ('StartRunVelocity', 0x129D1FC, bytes.fromhex('fe0f1ef8f44f01a9b4bf00b0d3b000b0'), bytes.fromhex('8046a8520000271ec0035fd6')),
-        ('MaxRunVelocity', 0x129D260, bytes.fromhex('fe0f1ef8f44f01a9b4bf00b0d3b000b0'), bytes.fromhex('c057a8520000271ec0035fd6')),
+        ('StartRunVelocity', 0x129D1FC, bytes.fromhex('fe0f1ef8f44f01a9b4bf00b0d3b000b0'), bytes.fromhex('8066a8520000271ec0035fd6')),
+        ('MaxRunVelocity', 0x129D260, bytes.fromhex('fe0f1ef8f44f01a9b4bf00b0d3b000b0'), bytes.fromhex('8076a8520000271ec0035fd6')),
     ],
     'lib/armeabi-v7a/libil2cpp.so': [
         ('AllowFallOnCliffs', 0xA71598, bytes.fromhex('10402de95c409fe504408fe00000d4e5'), ARMV7_RET_FALSE),
@@ -48,8 +48,8 @@ PATCHES = {
         ('MaxUpgradeLevel', 0xA948A4, bytes.fromhex('f0412de908d04de250729fe50050a0e1'), ARMV7_RET_5),
         ('AutoPlayTrampoline', 0xA71E64, bytes.fromhex('0040a0e105508fe0'), bytes.fromhex('0110a0e30000a0e10c12c0e5f04f2de99ad0ffea')),
         ('StartGameAutoPlay', 0xA660E0, bytes.fromhex('f04f2de904d04de2'), bytes.fromhex('5f2f00ea')),
-        ('StartRunVelocity', 0xA781BC, bytes.fromhex('10402de95c409fe504408fe00000d4e5'), bytes.fromhex('000000e3340244e3100a00ee1eff2fe1')),
-        ('MaxRunVelocity', 0xA78230, bytes.fromhex('10402de95c409fe504408fe00000d4e5'), bytes.fromhex('000000e3be0244e3100a00ee1eff2fe1')),
+        ('StartRunVelocity', 0xA781BC, bytes.fromhex('10402de95c409fe504408fe00000d4e5'), bytes.fromhex('000000e3340344e3100a00ee1eff2fe1')),
+        ('MaxRunVelocity', 0xA78230, bytes.fromhex('10402de95c409fe504408fe00000d4e5'), bytes.fromhex('000000e3b40344e3100a00ee1eff2fe1')),
     ],
 }
 

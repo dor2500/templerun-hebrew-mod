@@ -11,7 +11,7 @@ namespace TempleRunLauncher;
 
 static class Program
 {
-    private const string CurrentVersion = "2.3.0";
+    private const string CurrentVersion = "2.4.0";
     private const string ApkUrl = "https://github.com/dor2500/templerun-hebrew-mod/releases/latest/download/TempleRun-Hebrew-Mod.apk";
     private const string ApiUrl = "https://api.github.com/repos/dor2500/templerun-hebrew-mod/releases/latest";
 

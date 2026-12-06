@@ -17,6 +17,10 @@ CELLS = {
     'goku': (89, 331, 165, 425),         # Kai Xiang
     'buzz': (89, 58, 165, 145),          # Selena Celeste (Astronaut)
     'luffy': (0, 236, 88, 335),          # Simone Davis
+    'hulk': (0, 141, 84, 240),           # Carnifex
+    'elsa': (245, 325, 340, 425),        # Ghost of Roanoke
+    'flash': (173, 56, 243, 150),        # Nidhi Nirmal
+    'superman': (0, 330, 88, 425),       # Chronos
 }
 
 
@@ -201,6 +205,90 @@ def _draw_luffy(w, h):
     return im.resize((w, h), Image.LANCZOS)
 
 
+
+
+def _draw_hulk(w, h):
+    W, H = w * S, h * S
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    lw = 2 * S
+    P = lambda x, y: (x * S, y * S)
+    green = (72, 174, 58, 255)
+    hair = (22, 30, 22, 255)
+    d.polygon([P(2, h), P(8, 56), P(w - 8, 56), P(w - 2, h)], fill=green, outline=OUT, width=lw)
+    d.rounded_rectangle([P(14, 14), P(w - 14, 64)], radius=10 * S, fill=green, outline=OUT, width=lw)
+    d.polygon([P(14, 24), P(w - 14, 24), P(w - 16, 10), P(16, 10)], fill=hair, outline=OUT, width=lw)
+    d.line([P(24, 32), P(36, 36)], fill=OUT, width=2 * S)
+    d.line([P(48, 36), P(60, 32)], fill=OUT, width=2 * S)
+    for ex in (29, 55):
+        d.ellipse([P(ex - 4, 37), P(ex + 4, 43)], fill=WHITE, outline=OUT, width=S)
+        d.ellipse([P(ex - 1.5, 39), P(ex + 1.5, 42)], fill=OUT)
+    d.rectangle([P(28, 50), P(56, 57)], fill=WHITE, outline=OUT, width=lw)
+    return im.resize((w, h), Image.LANCZOS)
+
+
+def _draw_elsa(w, h):
+    W, H = w * S, h * S
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    lw = 2 * S
+    P = lambda x, y: (x * S, y * S)
+    ice = (118, 212, 248, 255)
+    blonde = (246, 232, 168, 255)
+    skin = (246, 208, 184, 255)
+    d.polygon([P(8, h), P(16, 62), P(w - 16, 62), P(w - 8, h)], fill=ice, outline=OUT, width=lw)
+    d.rounded_rectangle([P(20, 12), P(w - 20, 68)], radius=14 * S, fill=blonde, outline=OUT, width=lw)
+    d.rounded_rectangle([P(24, 18), P(w - 24, 58)], radius=12 * S, fill=skin, outline=OUT, width=lw)
+    for ex in (36, 58):
+        d.ellipse([P(ex - 4.5, 34), P(ex + 4.5, 42)], fill=WHITE, outline=OUT, width=S)
+        d.ellipse([P(ex - 2, 36), P(ex + 2, 40)], fill=(70, 168, 232, 255))
+    d.arc([P(38, 45), P(56, 53)], 15, 165, fill=(198, 72, 92, 255), width=int(1.6 * S))
+    return im.resize((w, h), Image.LANCZOS)
+
+
+def _draw_flash(w, h):
+    W, H = w * S, h * S
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    lw = 2 * S
+    P = lambda x, y: (x * S, y * S)
+    red = (218, 28, 28, 255)
+    gold = (250, 206, 48, 255)
+    skin = (236, 188, 150, 255)
+    d.polygon([P(4, h), P(12, 62), P(w - 12, 62), P(w - 4, h)], fill=red, outline=OUT, width=lw)
+    d.ellipse([P(26, 68), P(44, 86)], fill=WHITE, outline=gold, width=lw)
+    d.rounded_rectangle([P(14, 10), P(w - 14, 58)], radius=14 * S, fill=red, outline=OUT, width=lw)
+    d.polygon([P(18, 40), P(w - 18, 40), P(w - 22, 58), P(22, 58)], fill=skin, outline=OUT, width=lw)
+    for ex in (27, 43):
+        d.ellipse([P(ex - 3.5, 31), P(ex + 3.5, 37)], fill=WHITE, outline=OUT, width=S)
+    d.polygon([P(8, 28), P(16, 20), P(14, 38)], fill=gold, outline=OUT, width=S)
+    d.polygon([P(w - 8, 28), P(w - 16, 20), P(w - 14, 38)], fill=gold, outline=OUT, width=S)
+    return im.resize((w, h), Image.LANCZOS)
+
+
+def _draw_superman(w, h):
+    W, H = w * S, h * S
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    lw = 2 * S
+    P = lambda x, y: (x * S, y * S)
+    blue = (30, 86, 200, 255)
+    red = (214, 36, 36, 255)
+    gold = (248, 208, 48, 255)
+    skin = (236, 186, 148, 255)
+    hair = (24, 24, 30, 255)
+    d.polygon([P(4, h), P(12, 60), P(w - 12, 60), P(w - 4, h)], fill=blue, outline=OUT, width=lw)
+    d.polygon([P(30, 66), P(58, 66), P(44, 84)], fill=gold, outline=red, width=lw)
+    d.rounded_rectangle([P(20, 14), P(w - 20, 58)], radius=12 * S, fill=skin, outline=OUT, width=lw)
+    d.polygon([P(20, 22), P(w - 20, 22), P(w - 22, 10), P(22, 10)], fill=hair, outline=OUT, width=lw)
+    d.arc([P(36, 18), P(48, 30)], 0, 180, fill=hair, width=2 * S)
+    for ex in (34, 54):
+        d.ellipse([P(ex - 3.5, 34), P(ex + 3.5, 40)], fill=WHITE, outline=OUT, width=S)
+        d.ellipse([P(ex - 1.5, 35.5), P(ex + 1.5, 38.5)], fill=blue)
+    d.arc([P(36, 44), P(52, 52)], 15, 165, fill=OUT, width=int(1.6 * S))
+    return im.resize((w, h), Image.LANCZOS)
+
+
 def apply(atlas):
     im = atlas.convert('RGBA')
     drawers = {
@@ -212,6 +300,10 @@ def apply(atlas):
         'goku': _draw_goku,
         'buzz': _draw_buzz,
         'luffy': _draw_luffy,
+        'hulk': _draw_hulk,
+        'elsa': _draw_elsa,
+        'flash': _draw_flash,
+        'superman': _draw_superman,
     }
     for key, (x0, y0, x1, y1) in CELLS.items():
         w, h = x1 - x0, y1 - y0
