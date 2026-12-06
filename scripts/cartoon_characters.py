@@ -1,6 +1,5 @@
-"""Original cartoon portraits (SpongeBob, Patrick, Spider-Man, Batman) drawn with PIL.
-
-Replaces Wally Nut, Sigur Frostbeard, Frost Pirate, and Edgar Twiggenbottom in the portrait atlases.
+"""Original cartoon portraits drawn with PIL:
+SpongeBob, Patrick, Spider-Man, Batman, Iron Man, Goku, Buzz Lightyear, and Luffy.
 """
 import numpy as np
 from PIL import Image, ImageDraw
@@ -10,10 +9,14 @@ OUT = (30, 22, 18, 255)
 WHITE = (252, 252, 250, 255)
 
 CELLS = {
-    'spongebob': (160, 240, 232, 339),   # Wally Nut slot
-    'patrick': (91, 140, 175, 245),      # Sigur Frostbeard slot
-    'spiderman': (90, 415, 195, 512),    # Frost Pirate slot
-    'batman': (419, 428, 487, 512),      # Edgar Twiggenbottom slot
+    'spongebob': (160, 240, 232, 339),   # Wally Nut
+    'patrick': (91, 140, 175, 245),      # Sigur Frostbeard
+    'spiderman': (90, 415, 195, 512),    # Frost Pirate
+    'batman': (419, 428, 487, 512),      # Edgar Twiggenbottom
+    'ironman': (89, 240, 165, 338),      # Karma Lee
+    'goku': (89, 331, 165, 425),         # Kai Xiang
+    'buzz': (89, 58, 165, 145),          # Selena Celeste (Astronaut)
+    'luffy': (0, 236, 88, 335),          # Simone Davis
 }
 
 
@@ -23,32 +26,23 @@ def _draw_spongebob(w, h):
     d = ImageDraw.Draw(im)
     lw = 2 * S
     P = lambda x, y: (x * S, y * S)
-
     yellow = (252, 232, 48, 255)
     pore = (206, 184, 28, 255)
     brown = (128, 76, 36, 255)
     red = (224, 38, 38, 255)
     blue = (56, 154, 232, 255)
-
-    # yellow sponge body
     d.rounded_rectangle([P(10, 8), P(w - 10, 74)], radius=6 * S, fill=yellow, outline=OUT, width=lw)
-    # sponge pores
     for px, py, pr in ((16, 16, 3), (54, 15, 2.5), (15, 54, 2.5), (56, 56, 3)):
         d.ellipse([P(px - pr, py - pr), P(px + pr, py + pr)], fill=pore)
-    # white shirt + brown shorts
     d.rectangle([P(11, 66), P(w - 11, 80)], fill=WHITE, outline=OUT, width=lw)
     d.rectangle([P(11, 78), P(w - 11, h - 2)], fill=brown, outline=OUT, width=lw)
-    # red tie
     d.polygon([P(33, 66), P(39, 66), P(41, 84), P(36, 90), P(31, 84)], fill=red, outline=OUT, width=S)
-    # big blue eyes
     for ex in (27, 45):
         d.ellipse([P(ex - 8, 22), P(ex + 8, 40)], fill=WHITE, outline=OUT, width=lw)
         d.ellipse([P(ex - 4, 27), P(ex + 4, 35)], fill=blue, outline=OUT, width=S)
         d.ellipse([P(ex - 2, 29), P(ex + 2, 33)], fill=OUT)
-    # nose
     d.ellipse([P(33, 36), P(39, 44)], fill=yellow, outline=OUT, width=S)
-    # big smile + two buck teeth
-    d.arc([P(18, 36), P(54, 58)], 15, 165, fill=OUT, width=int(2 * S))
+    d.arc([P(18, 36), P(54, 58)], 15, 165, fill=OUT, width=2 * S)
     d.rectangle([P(29, 51), P(35, 58)], fill=WHITE, outline=OUT, width=S)
     d.rectangle([P(37, 51), P(43, 58)], fill=WHITE, outline=OUT, width=S)
     return im.resize((w, h), Image.LANCZOS)
@@ -60,24 +54,18 @@ def _draw_patrick(w, h):
     d = ImageDraw.Draw(im)
     lw = 2 * S
     P = lambda x, y: (x * S, y * S)
-
     pink = (248, 152, 168, 255)
     shorts = (134, 214, 72, 255)
     purple = (148, 72, 198, 255)
-
-    # cone starfish head/body
     d.polygon([P(42, 6), P(66, 44), P(74, 88), P(10, 88), P(18, 44)], fill=pink, outline=OUT, width=lw)
-    # green shorts at bottom
     d.rectangle([P(10, 82), P(74, h - 2)], fill=shorts, outline=OUT, width=lw)
     d.ellipse([P(20, 86), P(30, 95)], fill=purple)
     d.ellipse([P(52, 88), P(62, 97)], fill=purple)
-    # eyes & goofy eyebrows
     for ex in (32, 50):
         d.ellipse([P(ex - 7, 32), P(ex + 7, 48)], fill=WHITE, outline=OUT, width=lw)
         d.ellipse([P(ex - 2.5, 38), P(ex + 2.5, 43)], fill=OUT)
     d.line([P(24, 27), P(36, 30)], fill=OUT, width=2 * S)
     d.line([P(46, 30), P(58, 27)], fill=OUT, width=2 * S)
-    # big happy mouth
     d.chord([P(24, 52), P(60, 74)], 0, 180, fill=(168, 36, 56, 255), outline=OUT, width=lw)
     return im.resize((w, h), Image.LANCZOS)
 
@@ -88,21 +76,15 @@ def _draw_spiderman(w, h):
     d = ImageDraw.Draw(im)
     lw = 2 * S
     P = lambda x, y: (x * S, y * S)
-
     red = (224, 32, 38, 255)
     blue = (32, 72, 178, 255)
-
-    # shoulders (red/blue suit)
     d.polygon([P(6, h), P(16, 66), P(88, 66), P(w - 6, h)], fill=blue, outline=OUT, width=lw)
     d.polygon([P(32, 66), P(52, 92), P(72, 66)], fill=red, outline=OUT, width=lw)
-    # mask head
     d.ellipse([P(22, 8), P(82, 74)], fill=red, outline=OUT, width=lw)
-    # web lines
     cx, cy = 52, 42
-    for ang_x, ang_y in ((24, 20), (80, 20), (22, 52), (82, 52), (52, 8), (52, 74)):
-        d.line([P(cx, cy), P(ang_x, ang_y)], fill=OUT, width=S)
+    for ax, ay in ((24, 20), (80, 20), (22, 52), (82, 52), (52, 8), (52, 74)):
+        d.line([P(cx, cy), P(ax, ay)], fill=OUT, width=S)
     d.arc([P(28, 16), P(76, 66)], 0, 360, fill=OUT, width=S)
-    # white angular Spider-Man eyes
     d.polygon([P(27, 32), P(47, 40), P(44, 50), P(30, 44)], fill=WHITE, outline=OUT, width=lw)
     d.polygon([P(77, 32), P(57, 40), P(60, 50), P(74, 44)], fill=WHITE, outline=OUT, width=lw)
     return im.resize((w, h), Image.LANCZOS)
@@ -114,26 +96,108 @@ def _draw_batman(w, h):
     d = ImageDraw.Draw(im)
     lw = 2 * S
     P = lambda x, y: (x * S, y * S)
-
     cowl = (32, 36, 48, 255)
     cape = (22, 24, 34, 255)
     skin = (232, 184, 146, 255)
     gold = (242, 200, 44, 255)
-
-    # cape & chest
     d.polygon([P(2, h), P(10, 60), P(58, 60), P(w - 2, h)], fill=cape, outline=OUT, width=lw)
     d.ellipse([P(24, 65), P(44, 77)], fill=gold, outline=OUT, width=S)
-    # bat ears
     d.polygon([P(16, 28), P(18, 4), P(28, 22)], fill=cowl, outline=OUT, width=lw)
     d.polygon([P(52, 28), P(50, 4), P(40, 22)], fill=cowl, outline=OUT, width=lw)
-    # cowl head
     d.rounded_rectangle([P(16, 16), P(52, 60)], radius=12 * S, fill=cowl, outline=OUT, width=lw)
-    # jaw
     d.polygon([P(20, 42), P(48, 42), P(45, 58), P(23, 58)], fill=skin, outline=OUT, width=lw)
     d.line([P(28, 51), P(40, 51)], fill=OUT, width=int(1.6 * S))
-    # glowing white eyes
     d.polygon([P(21, 32), P(31, 36), P(23, 39)], fill=WHITE)
     d.polygon([P(47, 32), P(37, 36), P(45, 39)], fill=WHITE)
+    return im.resize((w, h), Image.LANCZOS)
+
+
+def _draw_ironman(w, h):
+    W, H = w * S, h * S
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    lw = 2 * S
+    P = lambda x, y: (x * S, y * S)
+    red = (198, 28, 32, 255)
+    gold = (242, 194, 48, 255)
+    cyan = (120, 238, 255, 255)
+    d.polygon([P(4, h), P(12, 64), P(w - 12, 64), P(w - 4, h)], fill=red, outline=OUT, width=lw)
+    d.ellipse([P(30, 72), P(46, 88)], fill=cyan, outline=OUT, width=lw)
+    d.rounded_rectangle([P(16, 10), P(w - 16, 64)], radius=14 * S, fill=red, outline=OUT, width=lw)
+    d.polygon([P(21, 20), P(55, 20), P(53, 54), P(45, 62), P(31, 62), P(23, 54)], fill=gold, outline=OUT, width=lw)
+    d.polygon([P(24, 34), P(35, 36), P(33, 41), P(25, 40)], fill=cyan, outline=OUT, width=S)
+    d.polygon([P(52, 34), P(41, 36), P(43, 41), P(51, 40)], fill=cyan, outline=OUT, width=S)
+    d.line([P(32, 53), P(44, 53)], fill=OUT, width=int(1.6 * S))
+    return im.resize((w, h), Image.LANCZOS)
+
+
+def _draw_goku(w, h):
+    W, H = w * S, h * S
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    lw = 2 * S
+    P = lambda x, y: (x * S, y * S)
+    orange = (242, 118, 28, 255)
+    blue = (34, 78, 184, 255)
+    gold = (252, 224, 56, 255)
+    skin = (238, 188, 146, 255)
+    d.polygon([P(4, h), P(12, 64), P(w - 12, 64), P(w - 4, h)], fill=orange, outline=OUT, width=lw)
+    d.polygon([P(24, 64), P(38, 86), P(52, 64)], fill=blue, outline=OUT, width=lw)
+    # Super Saiyan spiky hair
+    d.polygon([P(10, 42), P(4, 22), P(22, 24), P(26, 4), P(38, 18), P(50, 4), P(54, 24), P(72, 22), P(66, 42)], fill=gold, outline=OUT, width=lw)
+    d.rounded_rectangle([P(18, 26), P(w - 18, 66)], radius=11 * S, fill=skin, outline=OUT, width=lw)
+    for ex in (29, 47):
+        d.ellipse([P(ex - 4, 39), P(ex + 4, 46)], fill=WHITE, outline=OUT, width=S)
+        d.ellipse([P(ex - 2, 41), P(ex + 2, 45)], fill=(48, 178, 152, 255))
+    d.line([P(23, 35), P(35, 38)], fill=gold, width=2 * S)
+    d.line([P(41, 38), P(53, 35)], fill=gold, width=2 * S)
+    d.arc([P(30, 50), P(46, 58)], 10, 170, fill=OUT, width=int(1.6 * S))
+    return im.resize((w, h), Image.LANCZOS)
+
+
+def _draw_buzz(w, h):
+    W, H = w * S, h * S
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    lw = 2 * S
+    P = lambda x, y: (x * S, y * S)
+    purple = (118, 56, 168, 255)
+    green = (128, 206, 56, 255)
+    skin = (236, 186, 148, 255)
+    d.polygon([P(4, h), P(10, 60), P(w - 10, 60), P(w - 4, h)], fill=WHITE, outline=OUT, width=lw)
+    d.polygon([P(16, 62), P(38, 76), P(60, 62)], fill=green, outline=OUT, width=lw)
+    d.rounded_rectangle([P(14, 10), P(w - 14, 60)], radius=15 * S, fill=purple, outline=OUT, width=lw)
+    d.rounded_rectangle([P(20, 16), P(w - 20, 56)], radius=11 * S, fill=skin, outline=OUT, width=lw)
+    for ex in (30, 46):
+        d.ellipse([P(ex - 3.5, 29), P(ex + 3.5, 36)], fill=WHITE, outline=OUT, width=S)
+        d.ellipse([P(ex - 1.5, 31), P(ex + 1.5, 34.5)], fill=(52, 128, 204, 255))
+    d.arc([P(30, 39), P(46, 48)], 15, 165, fill=OUT, width=int(1.6 * S))
+    return im.resize((w, h), Image.LANCZOS)
+
+
+def _draw_luffy(w, h):
+    W, H = w * S, h * S
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    lw = 2 * S
+    P = lambda x, y: (x * S, y * S)
+    straw = (242, 208, 92, 255)
+    red = (218, 38, 38, 255)
+    skin = (236, 188, 148, 255)
+    hair = (28, 24, 24, 255)
+    d.polygon([P(8, h), P(14, 66), P(w - 14, 66), P(w - 8, h)], fill=red, outline=OUT, width=lw)
+    d.polygon([P(32, 66), P(44, h), P(56, 66)], fill=skin)
+    d.rounded_rectangle([P(22, 26), P(w - 22, 66)], radius=12 * S, fill=skin, outline=OUT, width=lw)
+    d.polygon([P(22, 28), P(w - 22, 28), P(w - 20, 38), P(20, 38)], fill=hair)
+    for ex in (34, 54):
+        d.ellipse([P(ex - 3.5, 39), P(ex + 3.5, 45)], fill=WHITE, outline=OUT, width=S)
+        d.ellipse([P(ex - 1.5, 40.5), P(ex + 1.5, 43.5)], fill=OUT)
+    d.line([P(31, 48), P(37, 51)], fill=OUT, width=S)  # scar
+    d.chord([P(32, 50), P(56, 62)], 0, 180, fill=WHITE, outline=OUT, width=lw)
+    # straw hat
+    d.ellipse([P(4, 22), P(w - 4, 34)], fill=straw, outline=OUT, width=lw)
+    d.chord([P(20, 6), P(w - 20, 30)], 180, 360, fill=straw, outline=OUT, width=lw)
+    d.rectangle([P(20, 20), P(w - 20, 25)], fill=red, outline=OUT, width=S)
     return im.resize((w, h), Image.LANCZOS)
 
 
@@ -144,6 +208,10 @@ def apply(atlas):
         'patrick': _draw_patrick,
         'spiderman': _draw_spiderman,
         'batman': _draw_batman,
+        'ironman': _draw_ironman,
+        'goku': _draw_goku,
+        'buzz': _draw_buzz,
+        'luffy': _draw_luffy,
     }
     for key, (x0, y0, x1, y1) in CELLS.items():
         w, h = x1 - x0, y1 - y0
