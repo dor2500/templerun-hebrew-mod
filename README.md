@@ -160,3 +160,7 @@ Then, in the game: Settings → Language → **Русский**.
 ## License
 
 The scripts and the Hebrew translation are MIT-licensed. Temple Run and all of its content belong to Imangi Studios.
+
+## תנאי שימוש ופרטיות | Terms and Privacy
+
+[תנאי שימוש | Terms of Use](TERMS.md) · [מדיניות פרטיות | Privacy Policy](PRIVACY.md) · [רישיון | License](LICENSE)
